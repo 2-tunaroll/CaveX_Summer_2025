@@ -12,6 +12,8 @@
     "remoteUser": "cavex27",
     "updateRemoteUserUID": true,
 
+    "initializeCommand": "xhost +SI:localuser:${localEnv:USER}",
+
     "runArgs": [
         "--net=host", //ROS1 TCP ports
         "--ipc=host", //Qt shared memory for RViz
