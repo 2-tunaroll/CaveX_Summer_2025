@@ -1,0 +1,3 @@
+[submodule "openshc_ws/src/cavex"]
+	path = openshc_ws/src/cavex
+	url = https://github.com/CaveX/cavex_hexapod.git
