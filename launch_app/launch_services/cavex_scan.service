@@ -7,7 +7,7 @@ After=cavex_gait.service
 
 [Service]
 # ExecStart=/bin/sleep infinity
-ExecStart=/cavex_workspace/dev/CaveX2023/launch_app/launch_scripts/cavex_scan.sh
+ExecStart=/home/cavex/Desktop/CaveX2023/launch_app/launch_scripts/cavex_scan.sh
 Restart=on-failure
 
 [Install]

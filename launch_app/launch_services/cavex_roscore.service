@@ -4,7 +4,7 @@ After=remote-fs.target
 After=syslog.target
 
 [Service]
-ExecStart=/cavex_workspace/dev/CaveX2023/launch_app/launch_scripts/cavex_roscore.sh
+ExecStart=/home/cavex/Desktop/CaveX2023/launch_app/launch_scripts/cavex_roscore.sh
 Restart=on-abort
 
 [Install]

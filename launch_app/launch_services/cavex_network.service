@@ -1,0 +1,14 @@
+[Unit]
+Description=cavex wifi client + hotspot setup
+Wants=NetworkManager.service
+After=NetworkManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/home/cavex/Desktop/CaveX2023/launch_app/launch_scripts/cavex_network.sh
+# Tear the hotspot down on `systemctl stop cavex_network`
+ExecStop=/usr/bin/nmcli con down cavex-hotspot
+
+[Install]
+WantedBy=multi-user.target

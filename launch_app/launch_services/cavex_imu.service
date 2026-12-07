@@ -5,7 +5,7 @@ After=cavex.service
 After=cavex_gait.service
 
 [Service]
-ExecStart=/cavex_workspace/dev/CaveX2023/launch_app/launch_scripts/cavex_imu.sh
+ExecStart=/home/cavex/Desktop/CaveX2023/launch_app/launch_scripts/cavex_imu.sh
 Restart=on-failure
 
 [Install]
