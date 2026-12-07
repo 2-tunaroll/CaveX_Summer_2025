@@ -36,7 +36,7 @@ RUN <<EOF
     cmake .. -DBUILD_TESTING=OFF -DBUILD_EXAMPLES=OFF
     make -j$(nproc) install
     cd /
-    rm -rf /tmp/ceres-solver-${CERES_VERSION}*
+    rm -rf /tmp/ceres-solver-${CERES_VERSION}*I 
     rm -rf /var/lib/apt/lists/* 
 EOF
 
@@ -52,6 +52,7 @@ RUN apt-get update -y && apt-get install -y  \
     libpcl-dev \
     libeigen3-dev \
 #Add extra dependancies here:
+    ros-noetic-foxglove-bridge \ 
 #-->
     && rm -rf /var/lib/apt/lists/*
 

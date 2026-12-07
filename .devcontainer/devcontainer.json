@@ -17,7 +17,10 @@
     "runArgs": [
         "--net=host", //ROS1 TCP ports
         "--ipc=host", //Qt shared memory for RViz
-        "--device=/dev/input", //gamepad
+        //Gamepad: bind-mount /dev/input (see mounts) + allow all input-class
+        //char devices (major 13) so controllers plugged in AFTER the container
+        //starts still appear. --device=/dev/input only snapshots nodes at start.
+        "--device-cgroup-rule=c 13:* rmw",
         //These ARGs are specific to my (Lachie's) device and different
         //ones may be needed depedending on host's machine
         "--device=/dev/dri", //Intel GPU
@@ -27,7 +30,8 @@
 
     //X11 socket for host display
     "mounts": [
-        "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind"
+        "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind",
+        "source=/dev/input,target=/dev/input,type=bind"
     ],
 
     "containerEnv": {
