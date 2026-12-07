@@ -1,69 +1,67 @@
 #!/bin/bash
-# Bring the Jetson up as a WiFi client AND a hotspot at the same time.
+# Bring the Jetson up as a hotspot AND a WiFi client at the same time.
 #
-# One radio can do both by adding a virtual AP interface (ap0) on top of
-# wlan0. The catch: both must sit on the SAME channel, so the hotspot is
-# started on whatever channel the client connection landed on.
+# Same three steps that work by hand:
+#   1. hotspot on the real interface (wlan0)
+#   2. add a virtual managed interface (wlan1) on the same radio
+#   3. connect wlan1 to the upstream WiFi
+# (Doing it the other way round - client on wlan0, AP on a virtual iface -
+#  fails with "Device or resource busy" on this driver.)
 #
-# Settings (SSIDs/passwords) live in /etc/default/cavex-network, NOT in git:
-#   WIFI_CON="name of saved NetworkManager wifi connection"   # nmcli con show
-#   HOTSPOT_SSID="CaveX"
+# Settings live in /etc/default/cavex-network, NOT in git:
+#   HOTSPOT_SSID="cavex"
 #   HOTSPOT_PASS="at-least-8-chars"
-#   WIFI_IF="wlan0"        # optional, default wlan0
-#   AP_IF="ap0"            # optional, default ap0
+#   WIFI_CON="uni-wifi"     # saved NetworkManager profile for the upstream WiFi
+#                           # (needed for uni/enterprise WiFi with a username)
+#   -- or, for a plain password network --
+#   WIFI_SSID="upstream network name"
+#   WIFI_PASS="upstream password"
+#   Leave all three unset to run the hotspot only.
 set -euo pipefail
 
 CONF=/etc/default/cavex-network
 [ -f "$CONF" ] && source "$CONF"
 
-WIFI_IF=${WIFI_IF:-wlan0}
-AP_IF=${AP_IF:-ap0}
+AP_IF=wlan0
+CLIENT_IF=wlan1
 HOTSPOT_CON=cavex-hotspot
 : "${HOTSPOT_SSID:?set HOTSPOT_SSID in $CONF}"
 : "${HOTSPOT_PASS:?set HOTSPOT_PASS in $CONF}"
 
 log() { echo "[cavex_network] $*"; }
 
-# 1. Connect as a client (optional: hotspot still comes up if this fails)
-if [ -n "${WIFI_CON:-}" ]; then
-    log "connecting $WIFI_IF to '$WIFI_CON'"
-    for _ in 1 2 3; do
-        nmcli con up "$WIFI_CON" ifname "$WIFI_IF" && break || sleep 5
-    done
-fi
-
-# 2. Create the virtual AP interface if it isn't there yet
-if ! ip link show "$AP_IF" &>/dev/null; then
-    log "creating $AP_IF on $WIFI_IF"
-    iw dev "$WIFI_IF" interface add "$AP_IF" type __ap
-fi
-nmcli dev set "$AP_IF" managed yes
-
-# 3. Match the client's channel (single radio can't be on two channels)
-BAND=bg; CHANNEL=6
-FREQ=$(iw dev "$WIFI_IF" link 2>/dev/null | awk '/freq:/ {print int($2)}')
-if [ -n "$FREQ" ]; then
-    if   [ "$FREQ" -eq 2484 ]; then CHANNEL=14
-    elif [ "$FREQ" -lt 3000 ]; then CHANNEL=$(( (FREQ - 2407) / 5 ))
-    else BAND=a; CHANNEL=$(( (FREQ - 5000) / 5 ))
-    fi
-    log "client on ${FREQ}MHz, hotspot using band=$BAND channel=$CHANNEL"
-else
-    log "client not connected, hotspot using default channel $CHANNEL"
-fi
-
-# 4. Create/update the hotspot profile and start it
-if ! nmcli -t -f NAME con show | grep -qx "$HOTSPOT_CON"; then
-    log "creating hotspot profile '$HOTSPOT_CON'"
-    nmcli con add type wifi ifname "$AP_IF" con-name "$HOTSPOT_CON" \
-        autoconnect no ssid "$HOTSPOT_SSID" \
-        802-11-wireless.mode ap ipv4.method shared \
-        wifi-sec.key-mgmt wpa-psk
-fi
-nmcli con modify "$HOTSPOT_CON" \
-    802-11-wireless.ssid "$HOTSPOT_SSID" \
-    wifi-sec.psk "$HOTSPOT_PASS" \
-    802-11-wireless.band "$BAND" 802-11-wireless.channel "$CHANNEL"
-
+# 1. Hotspot on wlan0 (takes wlan0 over even if it auto-connected as a client)
 log "starting hotspot '$HOTSPOT_SSID' on $AP_IF"
-nmcli con up "$HOTSPOT_CON"
+nmcli device wifi hotspot ifname "$AP_IF" con-name "$HOTSPOT_CON" \
+    ssid "$HOTSPOT_SSID" password "$HOTSPOT_PASS"
+
+if [ -z "${WIFI_CON:-}" ] && [ -z "${WIFI_SSID:-}" ]; then
+    log "no WIFI_CON or WIFI_SSID set, hotspot only"; exit 0
+fi
+
+# 2. Virtual client interface (gone after every reboot, so recreate it)
+if ! ip link show "$CLIENT_IF" &>/dev/null; then
+    log "creating $CLIENT_IF on $AP_IF"
+    iw dev "$AP_IF" interface add "$CLIENT_IF" type managed
+fi
+
+# Wait for NetworkManager to pick up the new interface
+for _ in $(seq 10); do
+    nmcli -t -f DEVICE,STATE dev | grep -q "^$CLIENT_IF:disconnected" && break
+    sleep 1
+done
+
+# 3. Connect to upstream WiFi (a scan can miss the network, so retry)
+connect() {
+    if [ -n "${WIFI_CON:-}" ]; then
+        nmcli con up "$WIFI_CON" ifname "$CLIENT_IF"
+    else
+        nmcli dev wifi connect "$WIFI_SSID" password "$WIFI_PASS" ifname "$CLIENT_IF"
+    fi
+}
+log "connecting $CLIENT_IF to '${WIFI_CON:-$WIFI_SSID}'"
+for _ in 1 2 3; do
+    connect && exit 0
+    sleep 5
+done
+log "could not connect to '${WIFI_CON:-$WIFI_SSID}' (hotspot is still up)"
