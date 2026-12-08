@@ -1,26 +1,26 @@
 Panels:
-  - Class: rviz_common/Displays
+  - Class: rviz/Displays
     Name: Displays
 Visualization Manager:
+  Class: ""
   Displays:
-    - Class: rviz_default_plugins/Grid
+    - Class: rviz/Grid
       Name: Grid
       Enabled: true
-    - Class: rviz_default_plugins/RobotModel
+    - Class: rviz/RobotModel
       Name: RobotModel
       Enabled: true
-      Description Topic:
-        Value: /robot_description
-    - Class: rviz_default_plugins/TF
+      Robot Description: robot_description
+    - Class: rviz/TF
       Name: TF
       Enabled: false
   Global Options:
     Fixed Frame: base_link
     Background Color: 48; 48; 48
   Tools:
-    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz/MoveCamera
   Views:
     Current:
-      Class: rviz_default_plugins/Orbit
+      Class: rviz/Orbit
       Distance: 2
       Name: Current View
