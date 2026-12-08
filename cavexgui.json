@@ -1,0 +1,232 @@
+{
+  "configById": {
+    "Indicator!1bkbmjn": {
+      "path": "/syropod_remote/gait_selection.data",
+      "style": "background",
+      "fallbackColor": "#ff0000",
+      "fallbackLabel": "broke n",
+      "rules": [
+        {
+          "operator": "=",
+          "rawValue": "-1",
+          "color": "#68e24a",
+          "label": "TRIPOD"
+        },
+        {
+          "operator": "=",
+          "rawValue": "3",
+          "color": "#68e24a",
+          "label": "TRIPOD"
+        },
+        {
+          "operator": "=",
+          "rawValue": "1",
+          "color": "#c417dc",
+          "label": "AMBLE"
+        },
+        {
+          "operator": "=",
+          "rawValue": "2",
+          "color": "#ffa600",
+          "label": "RIPPLE"
+        },
+        {
+          "operator": "=",
+          "rawValue": "0",
+          "color": "#1800ff",
+          "label": "WAVE"
+        }
+      ],
+      "lichtblickPanelTitle": "Gait Selection"
+    },
+    "3D!18i6zy7": {
+      "layers": {
+        "845139cb-26bc-40b3-8161-8ab60af4baf5": {
+          "visible": true,
+          "frameLocked": true,
+          "label": "Grid",
+          "instanceId": "845139cb-26bc-40b3-8161-8ab60af4baf5",
+          "layerId": "foxglove.Grid",
+          "size": 10,
+          "divisions": 10,
+          "lineWidth": 1,
+          "color": "#248eff",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "order": 1
+        },
+        "49c64a70-dd29-43f6-9ce5-608802cc0fe6": {
+          "visible": true,
+          "frameLocked": true,
+          "label": "URDF",
+          "instanceId": "49c64a70-dd29-43f6-9ce5-608802cc0fe6",
+          "layerId": "foxglove.Urdf",
+          "sourceType": "param",
+          "url": "",
+          "filePath": "",
+          "parameter": "/ideal/robot_description",
+          "topic": "",
+          "framePrefix": "",
+          "displayMode": "visual",
+          "fallbackColor": "#c016dd",
+          "order": 2
+        },
+        "e884a139-1428-4889-8a72-ed820081815f": {
+          "visible": true,
+          "frameLocked": true,
+          "label": "URDF",
+          "instanceId": "e884a139-1428-4889-8a72-ed820081815f",
+          "layerId": "foxglove.Urdf",
+          "sourceType": "param",
+          "url": "",
+          "filePath": "",
+          "parameter": "/actual/robot_description",
+          "topic": "",
+          "framePrefix": "",
+          "displayMode": "visual",
+          "fallbackColor": "#e30d59",
+          "order": 2
+        }
+      },
+      "cameraState": {
+        "perspective": true,
+        "distance": 3.496492294465508,
+        "phi": 75.88832219269173,
+        "thetaOffset": 127.48825802556124,
+        "targetOffset": [
+          0.01643063129479003,
+          -0.2142072960203833,
+          1.1753534744504552e-16
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "followTf": "odom_ideal",
+      "scene": {
+        "transforms": {
+          "showLabel": false,
+          "editable": false,
+          "enablePreloading": false,
+          "lineWidth": 2,
+          "axisScale": 0.1
+        },
+        "backgroundColor": "#ffffff",
+        "enableStats": false,
+        "meshUpAxis": "z_up"
+      },
+      "transforms": {
+        "frame:odom_ideal": {
+          "visible": true
+        },
+        "frame:dummy_link": {
+          "visible": true
+        },
+        "frame:CR_tip": {
+          "visible": false
+        },
+        "frame:CL_tip": {
+          "visible": false
+        },
+        "frame:BR_tip": {
+          "visible": false
+        },
+        "frame:AR_tip": {
+          "visible": false
+        },
+        "frame:BL_tip": {
+          "visible": false
+        },
+        "frame:AL_tip": {
+          "visible": false
+        }
+      },
+      "topics": {},
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "imageMode": {}
+    },
+    "wombat-works.Wombat Works!3kolqql": {},
+    "Indicator!6wqsae": {
+      "path": "/syropod_remote/system_state.data",
+      "style": "bulb",
+      "fallbackColor": "#a0a0a0",
+      "fallbackLabel": "False",
+      "rules": [
+        {
+          "operator": "=",
+          "rawValue": "1",
+          "color": "#68e24a",
+          "label": "Engaged"
+        },
+        {
+          "operator": "=",
+          "rawValue": "0",
+          "color": "#ff0000",
+          "label": "Disengaged"
+        }
+      ]
+    },
+    "Tab!4hdq86d": {
+      "activeTabIdx": 1,
+      "tabs": [
+        {
+          "title": "1",
+          "layout": "Indicator!1bkbmjn"
+        },
+        {
+          "title": "2",
+          "layout": "TopicGraph!c2l8vs"
+        }
+      ]
+    },
+    "TopicGraph!c2l8vs": {}
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "playbackConfig": {
+    "speed": 1
+  },
+  "layout": {
+    "first": "3D!18i6zy7",
+    "second": {
+      "first": "wombat-works.Wombat Works!3kolqql",
+      "second": {
+        "first": "Indicator!6wqsae",
+        "second": "Tab!4hdq86d",
+        "direction": "column"
+      },
+      "direction": "column",
+      "splitPercentage": 17.857142857142858
+    },
+    "direction": "row",
+    "splitPercentage": 70.3125
+  }
+}

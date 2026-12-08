@@ -488,21 +488,24 @@ void WalkController::updateWalk(const Eigen::Vector2d &linear_velocity_input, co
 
   bool has_velocity_command = linear_velocity_input.norm() || angular_velocity_input;
 
-  // Check that all legs are in WALKING state
+  // Count legs participating in the gait. Non-WALKING legs (MANUAL or transitioning) are held in place by
+  // updateManual() and are excluded from the walk state machine below.
+  int walking_leg_count = 0;
   for (leg_it_ = model_->getLegContainer()->begin(); leg_it_ != model_->getLegContainer()->end(); ++leg_it_)
   {
-    std::shared_ptr<Leg> leg = leg_it_->second;
-    std::shared_ptr<LegStepper> leg_stepper = leg->getLegStepper();
-    if (leg->getLegState() != WALKING)
+    if (leg_it_->second->getLegState() == WALKING)
     {
-      if (linear_velocity_input.norm())
-      {
-        ROS_INFO_THROTTLE(THROTTLE_PERIOD,
-                          "\nUnable to walk whilst manually manipulating legs, ensure each leg is in walking state.\n");
-      }
-      return;
+      walking_leg_count++;
     }
   }
+
+  // CaveX MODIFICATION (Summer 26/27): walking with manual legs
+  // Upstream OpenSHC returned here (refusing to walk) whenever any leg was not in WALKING state.
+  // This was changed to ALWAYS allow walking with up to MAX_MANUAL_LEGS legs in MANUAL state, so a leg can be
+  // held in a manual position while the remaining legs keep walking. leg_count below and the per-leg state
+  // machine loop were also changed to only consider WALKING legs.
+  // WARNING: there is no stability check. Tripod gait with a leg removed can leave only 2 feet in stance,
+  // which is fine in simulation but will likely tip the real robot; prefer wave/ripple gaits on hardware.
 
   // Update linear velocity according to acceleration limits
   Eigen::Vector2d linear_acceleration = new_linear_velocity - desired_linear_velocity_;
@@ -527,8 +530,9 @@ void WalkController::updateWalk(const Eigen::Vector2d &linear_velocity_input, co
   }
 
   // State transitions for Walk State Machine
+  // Only WALKING legs report phase/first-step completion, so compare counters against those alone
+  int leg_count = walking_leg_count;
   // State transition: STOPPED->STARTING
-  int leg_count = model_->getLegCount();
   if (walk_state_ == STOPPED && has_velocity_command)
   {
     walk_state_ = STARTING;
@@ -568,6 +572,12 @@ void WalkController::updateWalk(const Eigen::Vector2d &linear_velocity_input, co
   {
     std::shared_ptr<Leg> leg = leg_it_->second;
     std::shared_ptr<LegStepper> leg_stepper = leg->getLegStepper();
+
+    // Manual legs don't iterate phase, so they'd never reach swing_end_ and would stall STARTING/STOPPING
+    if (leg->getLegState() != WALKING)
+    {
+      continue;
+    }
 
     // Walk State Machine
     if (walk_state_ == STARTING)
