@@ -13,9 +13,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/cavex_chassis_1.STL" />
       </geometry>
-      <material name="cavex_chassis_1_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -40,9 +37,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/AR_coxa.STL" />
       </geometry>
-      <material name="AR_coxa_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="0.006379450671 0.01040797215 -0.020449999672" rpy="0 0 0" />
@@ -69,9 +63,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/AR_femur.STL" />
       </geometry>
-      <material name="AR_femur_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="0.037642484996 0 0" rpy="0 0 0" />
@@ -98,9 +89,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/AR_tibia.STL" />
       </geometry>
-      <material name="AR_tibia_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="0.08292726893 -0.000195919536 0" rpy="0 0 0" />
@@ -127,9 +115,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/AR_tip.STL" />
       </geometry>
-      <material name="AR_tip_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -160,9 +145,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/CL_coxa.STL" />
       </geometry>
-      <material name="CL_coxa_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="-0.006379450671 -0.01040797215 -0.020449999672" rpy="0 0 0" />
@@ -189,9 +171,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/CL_femur.STL" />
       </geometry>
-      <material name="CL_femur_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="-0.037642484996 0 0" rpy="0 0 0" />
@@ -218,9 +197,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/CL_tibia.STL" />
       </geometry>
-      <material name="CL_tibia_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="-0.08292726893 0.000195919536 0" rpy="0 0 0" />
@@ -247,9 +223,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/CL_tip.STL" />
       </geometry>
-      <material name="CL_tip_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -280,9 +253,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/BL_coxa.STL" />
       </geometry>
-      <material name="BL_coxa_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="0.006382235326 -0.010403002612 -0.020449999672" rpy="0 0 0" />
@@ -309,9 +279,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/BL_femur.STL" />
       </geometry>
-      <material name="BL_femur_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="0.037642484996 0 0" rpy="0 0 0" />
@@ -338,9 +305,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/BL_tibia.STL" />
       </geometry>
-      <material name="BL_tibia_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="0.08292726893 -0.000195919536 0" rpy="0 0 0" />
@@ -367,9 +331,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/BL_tip.STL" />
       </geometry>
-      <material name="BL_tip_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -400,9 +361,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/AL_coxa.STL" />
       </geometry>
-      <material name="AL_coxa_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="0.01200000057 0.000450000167 -0.020449999672" rpy="0 0 0" />
@@ -429,9 +387,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/AL_femur.STL" />
       </geometry>
-      <material name="AL_femur_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="0.037642484996 0 0" rpy="0 0 0" />
@@ -458,9 +413,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/AL_tibia.STL" />
       </geometry>
-      <material name="AL_tibia_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="0.08292726893 -0.000195919536 0" rpy="0 0 0" />
@@ -487,9 +439,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/AL_tip.STL" />
       </geometry>
-      <material name="AL_tip_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -520,9 +469,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/BR_coxa.STL" />
       </geometry>
-      <material name="BR_coxa_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="-0.006382235326 0.010403002612 -0.020449999672" rpy="0 0 0" />
@@ -549,9 +495,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/BR_femur.STL" />
       </geometry>
-      <material name="BR_femur_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="-0.037642484996 0 0" rpy="0 0 0" />
@@ -578,9 +521,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/BR_tibia.STL" />
       </geometry>
-      <material name="BR_tibia_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="-0.08292726893 0.000195919536 0" rpy="0 0 0" />
@@ -607,9 +547,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/BR_tip.STL" />
       </geometry>
-      <material name="BR_tip_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -640,9 +577,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/CR_coxa.STL" />
       </geometry>
-      <material name="CR_coxa_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="-0.01200000057 -0.000450000167 -0.020449999672" rpy="0 0 0" />
@@ -669,9 +603,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/CR_femur.STL" />
       </geometry>
-      <material name="CR_femur_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="-0.037642484996 0 0" rpy="0 0 0" />
@@ -698,9 +629,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/CR_tibia.STL" />
       </geometry>
-      <material name="CR_tibia_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="-0.08292726893 0.000195919536 0" rpy="0 0 0" />
@@ -727,9 +655,6 @@
       <geometry>
         <mesh filename="package://cavex/meshes/CR_tip.STL" />
       </geometry>
-      <material name="CR_tip_material">
-        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
-      </material>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
