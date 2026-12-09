@@ -1,0 +1,1059 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by Inventor to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-sw2026-port  Build Version: 1.0.0.0
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="cavex_urdf">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0" />
+      <inertia
+        ixx="0"
+        ixy="0"
+        ixz="0"
+        iyy="0"
+        iyz="0"
+        izz="0" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <material
+        name="base_link_material">
+        <color
+          rgba="0.75 0.75 0.75 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+    </collision>
+  </link>
+  <joint
+    name="base_link_joint"
+    type="continuous">
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="" />
+    <child
+      link="" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="cavex_chassis_1">
+    <inertial>
+      <origin
+        xyz="-0.00038089577162389024 0.100485287529586 -0.0002001745660873263"
+        rpy="0 0 0" />
+      <mass
+        value="0.8657212116674954" />
+      <inertia
+        ixx="0.0030891956650012232"
+        ixy="-7.359509055102758E-06"
+        ixz="-1.5201421556905853E-07"
+        iyy="0.003871295402514138"
+        iyz="-4.509855224366487E-06"
+        izz="0.003097337545149481" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/cavex_chassis_1.STL" />
+      </geometry>
+      <material
+        name="cavex_chassis_1_material">
+        <color
+          rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/cavex_chassis_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="cavex_chassis_1_joint"
+    type="fixed">
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="cavex_chassis_1" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="AR_coxa">
+    <inertial>
+      <origin
+        xyz="0.006009601587760011 0.010398418370995088 -0.02040410430245995"
+        rpy="0 0 0" />
+      <mass
+        value="0.05691779577625981" />
+      <inertia
+        ixx="1.471973998876838E-05"
+        ixy="-1.8644456209487544E-06"
+        ixz="-2.3683941338033493E-07"
+        iyy="1.2910835958554207E-05"
+        iyz="1.7884121134368344E-07"
+        izz="1.5887410491591438E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/AR_coxa.STL" />
+      </geometry>
+      <material
+        name="AR_coxa_material">
+        <color
+          rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/AR_coxa.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="AR_coxa_joint"
+    type="continuous">
+    <origin
+      xyz="0.0748749999999999 0.001100000000000001 0.12968730421671976"
+      rpy="1.5707963267948966 0 0" />
+    <parent
+      link="cavex_chassis_1" />
+    <child
+      link="AR_coxa" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="AR_femur">
+    <inertial>
+      <origin
+        xyz="0.052632941705383796 -0.004029697969641241 0.00020967589769887995"
+        rpy="0 0 0" />
+      <mass
+        value="0.0643263302092059" />
+      <inertia
+        ixx="1.7021428182782266E-05"
+        ixy="3.1535047424497233E-06"
+        ixz="-2.5468534329294905E-07"
+        iyy="5.792171762518922E-05"
+        iyz="1.5875147128144523E-08"
+        izz="5.031731439858031E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/AR_femur.STL" />
+      </geometry>
+      <material
+        name="AR_femur_material">
+        <color
+          rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/AR_femur.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="AR_femur_joint"
+    type="continuous">
+    <origin
+      xyz="0.012856992247307783 0.020265679971996714 -0.020900000152447765"
+      rpy="-1.5707963267948966 0 1.0054503472741736" />
+    <parent
+      link="AR_coxa" />
+    <child
+      link="AR_femur" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="AR_tibia">
+    <inertial>
+      <origin
+        xyz="0.027632108453507165 -0.08561862591258344 2.1368703424215485E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.03231549411344193" />
+      <inertia
+        ixx="0.00012145803345665813"
+        ixy="2.7796690524281783E-05"
+        ixz="-5.989155509668375E-09"
+        iyy="1.377985817156224E-05"
+        iyz="2.14315253911753E-08"
+        izz="0.0001232912846645619" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/AR_tibia.STL" />
+      </geometry>
+      <material
+        name="AR_tibia_material">
+        <color
+          rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/AR_tibia.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="AR_tibia_joint"
+    type="continuous">
+    <origin
+      xyz="0.07876992559989299 -0.006024850287545742 0"
+      rpy="0 0 0" />
+    <parent
+      link="AR_femur" />
+    <child
+      link="AR_tibia" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="CL_coxa">
+    <inertial>
+      <origin
+        xyz="-0.004363222186890808 -0.011189490962938281 -0.02040410430245995"
+        rpy="0 0 0" />
+      <mass
+        value="0.05691779577625981" />
+      <inertia
+        ixx="1.5237072936484036E-05"
+        ixy="-1.507553793599982E-06"
+        ixz="2.612208765922219E-07"
+        iyy="1.239350301083855E-05"
+        iyz="-1.4085716253573538E-07"
+        izz="1.5887410491591618E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/CL_coxa.STL" />
+      </geometry>
+      <material
+        name="CL_coxa_material">
+        <color
+          rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/CL_coxa.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="CL_coxa_joint"
+    type="continuous">
+    <origin
+      xyz="-0.07487499999999998 0.001100000000000001 -0.12968730421671973"
+      rpy="1.5707963267948966 0 0" />
+    <parent
+      link="cavex_chassis_1" />
+    <child
+      link="CL_coxa" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="CL_femur">
+    <inertial>
+      <origin
+        xyz="-0.052103163356202464 0.008469084163339684 0.00020967589769884526"
+        rpy="0 0 0" />
+      <mass
+        value="0.0643263302092059" />
+      <inertia
+        ixx="1.7846091510985328E-05"
+        ixy="6.556942227273055E-06"
+        ixz="2.524284786050141E-07"
+        iyy="5.709705429698661E-05"
+        iyz="-3.736987521873815E-08"
+        izz="5.031731439858002E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/CL_femur.STL" />
+      </geometry>
+      <material
+        name="CL_femur_material">
+        <color
+          rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/CL_femur.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="CL_femur_joint"
+    type="continuous">
+    <origin
+      xyz="-0.00963509207008273 -0.021981015335414966 -0.02090000015244775"
+      rpy="1.5707963267948966 0 1.157683579529321" />
+    <parent
+      link="CL_coxa" />
+    <child
+      link="CL_femur" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="CL_tibia">
+    <inertial>
+      <origin
+        xyz="-0.0240122264481894 0.08670349186593448 2.136870342411834E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.03231549411344193" />
+      <inertia
+        ixx="0.00012360069282171815"
+        ixy="2.3180754177997866E-05"
+        ixz="5.0838672511065055E-09"
+        iyy="1.1637198806501696E-05"
+        iyz="-2.166413067917923E-08"
+        izz="0.000123291284664561" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/CL_tibia.STL" />
+      </geometry>
+      <material
+        name="CL_tibia_material">
+        <color
+          rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/CL_tibia.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="CL_tibia_joint"
+    type="continuous">
+    <origin
+      xyz="-0.07797756860147106 0.012668811901787426 0"
+      rpy="0 0 0" />
+    <parent
+      link="CL_femur" />
+    <child
+      link="CL_tibia" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="BL_coxa">
+    <inertial>
+      <origin
+        xyz="0.007267102382439397 -0.009561989271328397 -0.020404104302459963"
+        rpy="0 0 0" />
+      <mass
+        value="0.05691779577625981" />
+      <inertia
+        ixx="1.4510492357244403E-05"
+        ixy="1.9521479928922416E-06"
+        ixz="2.564901843113603E-07"
+        iyy="1.312008359007823E-05"
+        iyz="1.4929793018375223E-07"
+        izz="1.5887410491591618E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/BL_coxa.STL" />
+      </geometry>
+      <material
+        name="BL_coxa_material">
+        <color
+          rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/BL_coxa.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="BL_coxa_joint"
+    type="continuous">
+    <origin
+      xyz="0.07487500000000002 0.0010999999999999899 -0.1296873042167197"
+      rpy="1.5707963267948966 0 0" />
+    <parent
+      link="cavex_chassis_1" />
+    <child
+      link="BL_coxa" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="BL_femur">
+    <inertial>
+      <origin
+        xyz="0.05072260518459229 -0.014617877464831194 0.00020967589769883832"
+        rpy="0 0 0" />
+      <mass
+        value="0.0643263302092059" />
+      <inertia
+        ixx="1.9955163489386276E-05"
+        ixy="1.1014917725473304E-05"
+        ixz="-2.461762562820549E-07"
+        iyy="5.498798231858527E-05"
+        iyz="6.718552841025616E-08"
+        izz="5.0317314398580235E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/BL_femur.STL" />
+      </geometry>
+      <material
+        name="BL_femur_material">
+        <color
+          rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/BL_femur.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="BL_femur_joint"
+    type="continuous">
+    <origin
+      xyz="0.013720487119783797 -0.01969132467790241 -0.020900000152447785"
+      rpy="-1.5707963267948968 0 -0.9622358723590791" />
+    <parent
+      link="BL_coxa" />
+    <child
+      link="BL_femur" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="BL_tibia">
+    <inertial>
+      <origin
+        xyz="0.005057372329358989 -0.08982486017727782 2.136870342424324E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.03231549411344193" />
+      <inertia
+        ixx="0.0001281725206625587"
+        ixy="-2.137272878662213E-06"
+        ixz="-3.686007207535165E-10"
+        iyy="7.065370965660259E-06"
+        iyz="2.2249593205662336E-08"
+        izz="0.000123291284664561" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/BL_tibia.STL" />
+      </geometry>
+      <material
+        name="BL_tibia_material">
+        <color
+          rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/BL_tibia.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="BL_tibia_joint"
+    type="continuous">
+    <origin
+      xyz="0.0759121427648349 -0.02187113579243937 0"
+      rpy="0 0 0" />
+    <parent
+      link="BL_femur" />
+    <child
+      link="BL_tibia" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="AL_coxa">
+    <inertial>
+      <origin
+        xyz="0.011959749630778282 -0.0010985465993553032 -0.020404104302459963"
+        rpy="0 0 0" />
+      <mass
+        value="0.05691779577625981" />
+      <inertia
+        ixx="1.1809665922198714E-05"
+        ixy="5.212207860334644E-07"
+        ixz="6.31217207191412E-08"
+        iyy="1.5820910025123885E-05"
+        iyz="2.8998747383063964E-07"
+        izz="1.5887410491591438E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/AL_coxa.STL" />
+      </geometry>
+      <material
+        name="AL_coxa_material">
+        <color
+          rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/AL_coxa.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="AL_coxa_joint"
+    type="continuous">
+    <origin
+      xyz="0.14975 0.0010999999999999944 0"
+      rpy="1.5707963267948966 0 0" />
+    <parent
+      link="cavex_chassis_1" />
+    <child
+      link="AL_coxa" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="AL_femur_2">
+    <inertial>
+      <origin
+        xyz="0.05268026927092373 -0.0033547351358681546 0.00020967589769887995"
+        rpy="0 0 0" />
+      <mass
+        value="0.0643263302092059" />
+      <inertia
+        ixx="1.6947313263406113E-05"
+        ixy="2.628265109323385E-06"
+        ixz="-2.5486790339215044E-07"
+        iyy="5.799583254456593E-05"
+        iyz="1.2609369737498927E-08"
+        izz="5.031731439858032E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/AL_femur_2.STL" />
+      </geometry>
+      <material
+        name="AL_femur_2_material">
+        <color
+          rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/AL_femur_2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="AL_femur_2_joint"
+    type="continuous">
+    <origin
+      xyz="0.02378834452714132 -0.0031803614625925663 -0.02090000015244779"
+      rpy="-1.5707963267948966 0 -0.13290598681284368" />
+    <parent
+      link="AL_coxa" />
+    <child
+      link="AL_femur_2" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="AL_tibia">
+    <inertial>
+      <origin
+        xyz="0.024399351067320718 -0.0865953473821713 2.136870342425712E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.03231549411344193" />
+      <inertia
+        ixx="0.00012339133125367964"
+        ixy="2.368004190588858E-05"
+        ixz="-5.180605118595857E-09"
+        iyy="1.1846560374539338E-05"
+        iyz="2.1641201327961194E-08"
+        izz="0.0001232912846645611" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/AL_tibia.STL" />
+      </geometry>
+      <material
+        name="AL_tibia_material">
+        <color
+          rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/AL_tibia.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="AL_tibia_joint"
+    type="continuous">
+    <origin
+      xyz="0.07884067922758836 -0.0050147082599611495 0"
+      rpy="0 0 0" />
+    <parent
+      link="AL_femur_2" />
+    <child
+      link="AL_tibia" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="BR_coxa">
+    <inertial>
+      <origin
+        xyz="-0.005850420104514573 0.010488803576316402 -0.02040410430245995"
+        rpy="0 0 0" />
+      <mass
+        value="0.05691779577625981" />
+      <inertia
+        ixx="1.502652255845842E-05"
+        ixy="1.6813987337029176E-06"
+        ixz="-2.749344620735428E-07"
+        iyy="1.2604053388864076E-05"
+        iyz="-1.117502938231155E-07"
+        izz="1.5887410491591618E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/BR_coxa.STL" />
+      </geometry>
+      <material
+        name="BR_coxa_material">
+        <color
+          rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/BR_coxa.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="BR_coxa_joint"
+    type="continuous">
+    <origin
+      xyz="-0.07487500000000007 0.0010999999999999998 0.12968730421671967"
+      rpy="1.5707963267948966 0 0" />
+    <parent
+      link="cavex_chassis_1" />
+    <child
+      link="BR_coxa" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="BR_femur">
+    <inertial>
+      <origin
+        xyz="-0.052784591922153734 -0.0005018704021509078 0.00020967589769887995"
+        rpy="0 0 0" />
+      <mass
+        value="0.0643263302092059" />
+      <inertia
+        ixx="1.678338733629682E-05"
+        ixy="-3.898579173108263E-07"
+        ixz="2.551081566096179E-07"
+        iyy="5.815975847167427E-05"
+        iyz="6.039272805728285E-09"
+        izz="5.031731439858048E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/BR_femur.STL" />
+      </geometry>
+      <material
+        name="BR_femur_material">
+        <color
+          rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/BR_femur.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="BR_femur_joint"
+    type="continuous">
+    <origin
+      xyz="-0.01081543341956083 0.021424902200984947 -0.020900000152447768"
+      rpy="1.5707963267948966 0 -1.103310784054703" />
+    <parent
+      link="BR_coxa" />
+    <child
+      link="BR_femur" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="BR_tibia">
+    <inertial>
+      <origin
+        xyz="-0.024769576758942535 0.08649017625099473 2.1368703424270996E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.03231549411344193" />
+      <inertia
+        ixx="0.0001231866885711238"
+        ixy="2.4156351694221008E-05"
+        ixz="5.2731372884935366E-09"
+        iyy="1.205120305709569E-05"
+        iyz="-2.1618841029246336E-08"
+        izz="0.00012329128466456095" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/BR_tibia.STL" />
+      </geometry>
+      <material
+        name="BR_tibia_material">
+        <color
+          rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/BR_tibia.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="BR_tibia_joint"
+    type="continuous">
+    <origin
+      xyz="-0.07899637276643459 -0.0007570269126700134 0"
+      rpy="0 0 0" />
+    <parent
+      link="BR_femur" />
+    <child
+      link="BR_tibia" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="CR_coxa">
+    <inertial>
+      <origin
+        xyz="-0.012009609783683622 -0.00010811431683684799 -0.020404104302459945"
+        rpy="0 0 0" />
+      <mass
+        value="0.05691779577625981" />
+      <inertia
+        ixx="1.1745961174972127E-05"
+        ixy="1.0989777674344961E-07"
+        ixz="-3.367940972734687E-08"
+        iyy="1.5884614772350142E-05"
+        iyz="-2.94860617861454E-07"
+        izz="1.5887410491591438E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/CR_coxa.STL" />
+      </geometry>
+      <material
+        name="CR_coxa_material">
+        <color
+          rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/CR_coxa.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="CR_coxa_joint"
+    type="continuous">
+    <origin
+      xyz="-0.14975000000000002 0.0011000000000000033 0"
+      rpy="1.5707963267948966 0 0" />
+    <parent
+      link="cavex_chassis_1" />
+    <child
+      link="CR_coxa" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="CR_femur">
+    <inertial>
+      <origin
+        xyz="-0.05278450975403848 0.000510439334961893 0.00020967589769887215"
+        rpy="0 0 0" />
+      <mass
+        value="0.0643263302092059" />
+      <inertia
+        ixx="1.678365343934704E-05"
+        ixy="4.0373196979705967E-07"
+        ixz="2.551770577739271E-07"
+        iyy="5.8159492368624343E-05"
+        iyz="1.1461110469894305E-09"
+        izz="5.031731439858025E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/CR_femur.STL" />
+      </geometry>
+      <material
+        name="CR_femur_material">
+        <color
+          rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/CR_femur.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="CR_femur_joint"
+    type="continuous">
+    <origin
+      xyz="-0.023987476670545155 0.0007752401916649106 -0.020900000152447768"
+      rpy="1.5707963267948966 0 -0.032307293578901886" />
+    <parent
+      link="CR_coxa" />
+    <child
+      link="CR_femur" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="CR_tibia">
+    <inertial>
+      <origin
+        xyz="-0.038832516442545206 0.08115490242422045 2.1368703424231965E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.03231549411344193" />
+      <inertia
+        ixx="0.00011216581134990834"
+        ixy="4.107164634172952E-05"
+        ixz="8.801102009348067E-09"
+        iyy="2.307208027831075E-05"
+        iyz="-2.0438220757498168E-08"
+        izz="0.0001232912846645614" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/CR_tibia.STL" />
+      </geometry>
+      <material
+        name="CR_tibia_material">
+        <color
+          rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://cavex_urdf/meshes/CR_tibia.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="CR_tibia_joint"
+    type="continuous">
+    <origin
+      xyz="-0.07899636365748841 0.0007579768425537703 0"
+      rpy="0 0 0" />
+    <parent
+      link="CR_femur" />
+    <child
+      link="CR_tibia" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+</robot>
