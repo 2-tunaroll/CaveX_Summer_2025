@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <package format="2">
-  <name>cavex_urdf</name>
+  <name>cavex</name>
   <version>0.0.1</version>
   <description>
-    URDF description for cavex_urdf, generated from Autodesk Inventor by Inv2URDF.
+    CaveX hexapod: URDF (exported from Autodesk Inventor by Inv2URDF), OpenSHC config and bringup launch.
   </description>
   <maintainer email="lachlan.fitzgibbon@student.adelaide.edu.au">LachlanFitzgibbon</maintainer>
   <license>BSD</license>

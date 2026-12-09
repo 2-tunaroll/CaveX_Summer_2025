@@ -5,6 +5,8 @@
   <!-- Define ancillary node launch arguments -->
   <arg name="syropod" default="frankenX" />
   <arg name="config" default="frankenX" />
+  <!-- Full path to the robot config; override to load one from another package -->
+  <arg name="config_file" default="$(find frankenX_syropod)/config/$(arg config).yaml" />
   <arg name="gait" default="gait" />
   <arg name="auto_pose" default="auto_pose" />
   <arg name="control" default="joy" />
@@ -36,7 +38,7 @@
   <!-- Highlevel controller related parameters -->
   <rosparam file="$(find frankenX_syropod)/config/$(arg gait).yaml" command="load"/>
   <rosparam file="$(find frankenX_syropod)/config/$(arg auto_pose).yaml" command="load"/>
-  <rosparam file="$(find frankenX_syropod)/config/$(arg config).yaml" command="load"/>
+  <rosparam file="$(arg config_file)" command="load"/>
 
 
   <!-- Highlevel Controller Start -->

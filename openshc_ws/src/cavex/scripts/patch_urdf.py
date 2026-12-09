@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Post-export fixes for the Inventor-generated cavex_urdf.urdf.
 
-Re-exporting from Inventor overwrites urdf/cavex_urdf.urdf, so re-run this
+Re-exporting from Inventor overwrites robot/cavex_urdf.urdf, so re-run this
 afterwards (it is safe to run more than once):
 
-    python models/cavex_urdf/scripts/patch_urdf.py
+    python openshc_ws/src/cavex/scripts/patch_urdf.py
 
 What it changes:
   1. base_link: drop the geometry-less <visual>/<collision> (urdfdom rejects
@@ -19,6 +19,7 @@ What it changes:
   6. Replace the high-poly coxa/femur/tibia collision meshes with boxes
      fitted to each mesh's bounding box.
   7. Add position transmissions and the gazebo_ros_control plugin.
+  8. Point mesh URIs at package://cavex/ (Inv2URDF writes cavex_urdf).
 """
 import math
 import os
@@ -29,7 +30,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 
 PKG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-URDF = os.path.join(PKG, 'urdf', 'cavex_urdf.urdf')
+URDF = os.path.join(PKG, 'robot', 'cavex_urdf.urdf')
 MESHES = os.path.join(PKG, 'meshes')
 
 LEGS = ['AR', 'BR', 'CR', 'CL', 'BL', 'AL']
@@ -185,7 +186,12 @@ def main():
             ET.SubElement(a, 'mechanicalReduction').text = '1'
     g = sub(robot, 'gazebo')
     p = sub(g, 'plugin', name='gazebo_ros_control', filename='libgazebo_ros_control.so')
-    ET.SubElement(p, 'robotNamespace').text = '/cavex_urdf'
+    ET.SubElement(p, 'robotNamespace').text = '/cavex'
+
+    # 8. Inv2URDF names the package cavex_urdf; this package is called cavex
+    for mesh in robot.iter('mesh'):
+        mesh.set('filename', mesh.get('filename').replace(
+            'package://cavex_urdf/', 'package://cavex/'))
 
     ET.indent(tree, space='  ')
     tree.write(URDF, encoding='utf-8', xml_declaration=True)

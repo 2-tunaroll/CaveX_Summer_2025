@@ -1,0 +1,72 @@
+<!-- -*- xml -*- -->
+<!--
+  CaveX bringup: wraps the existing frankenX/OpenSHC launch unchanged and adds
+  two copies of the CaveX URDF to the TF tree for visualisation in Lichtblick.
+
+    ideal/*   legs follow the controller's commands (/desired_joint_states)
+    actual/*  legs follow Dynamixel feedback (/joint_states)
+
+  ideal hangs off SHC's base_link, so it walks around odom_ideal.
+  actual hangs off odom_ideal itself: there is no real odometry yet, so it stays
+  at the origin while its legs mirror the servos. Both share odom_ideal, so they
+  are in the same space. Once a real odometry frame exists, set actual_parent to it.
+  In Lichtblick add two URDF layers (source: Parameter) pointing at
+  /ideal/robot_description and /actual/robot_description and toggle between them.
+
+  Sim only:     roslaunch cavex cavex.launch hardware:=false
+  Real robot:   roslaunch cavex cavex.launch
+
+  Robot model:  cavex/robot/cavex_urdf.urdf
+  SHC config:   cavex/config/cavex.yaml (DH parameters derived from that URDF)
+-->
+<launch>
+  <arg name="hardware" default="true" doc="Start the Dynamixel driver (publishes /joint_states)" />
+  <arg name="control"  default="joy"   doc="joy | key | rqt, passed through to frankenX" />
+  <arg name="bridge"   default="true"  doc="Start foxglove_bridge on port 8765 for Lichtblick" />
+
+  <!-- Offset from SHC's base_link to the URDF root. cavex.yaml puts the coxa
+       joints at d=0.0011, same as the URDF, so the two base_links coincide. -->
+  <arg name="urdf_offset" default="0 0 0 0 0 0" />
+
+  <!-- Frame the actual model is attached to. odom_ideal = fixed at the origin;
+       base_link = follow the controller's ideal odometry (the old behaviour). -->
+  <arg name="actual_parent" default="odom_ideal" />
+
+  <arg name="urdf_file" value="$(find cavex)/robot/cavex_urdf.urdf" />
+  <arg name="prefix_script" value="$(find cavex)/scripts/prefix_urdf.py" />
+  <arg name="config_file" default="$(find cavex)/config/cavex.yaml" />
+
+  <!-- Hardware driver (same as launch_app/launch_scripts/cavex_gait.sh) -->
+  <include if="$(arg hardware)" file="$(find hexapod22)/launch/dynamixel_interface_controller.launch" />
+
+  <!-- Existing controller stack, fed the CaveX config -->
+  <include file="$(find frankenX_syropod)/launch/frankenX_highlevel.launch">
+    <arg name="config_file" value="$(arg config_file)" />
+    <arg name="control" value="$(arg control)" />
+  </include>
+
+  <!-- Ideal tree: what the controller is commanding -->
+  <group ns="ideal">
+    <param name="robot_description" command="python3 $(arg prefix_script) $(arg urdf_file) ideal/" />
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
+      <remap from="joint_states" to="/desired_joint_states" />
+    </node>
+    <node pkg="tf2_ros" type="static_transform_publisher" name="base_link_to_urdf"
+          args="$(arg urdf_offset) base_link ideal/base_link" />
+  </group>
+
+  <!-- Actual tree: what the servos report -->
+  <group ns="actual">
+    <param name="robot_description" command="python3 $(arg prefix_script) $(arg urdf_file) actual/" />
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
+      <remap from="joint_states" to="/joint_states" />
+    </node>
+    <node pkg="tf2_ros" type="static_transform_publisher" name="base_link_to_urdf"
+          args="$(arg urdf_offset) $(arg actual_parent) actual/base_link" />
+  </group>
+
+  <!-- Lichtblick connection (serves package:// meshes too) -->
+  <include if="$(arg bridge)" file="$(find foxglove_bridge)/launch/foxglove_bridge.launch">
+    <arg name="port" value="8765" />
+  </include>
+</launch>

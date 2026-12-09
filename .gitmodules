@@ -1,4 +1,4 @@
 [submodule "openshc_ws/src/cavex_hexapod"]
-	path = openshc_ws/src/cavex_hexapod
+	path = openshc_ws/src/cavex_hexapod22
 	url = https://github.com/LachieFitz/cavex_hexapod.git
 	branch = summer-research27
