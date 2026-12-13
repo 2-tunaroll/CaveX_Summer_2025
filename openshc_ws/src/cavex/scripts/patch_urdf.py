@@ -4,7 +4,9 @@
 Re-exporting from Inventor overwrites robot/cavex_urdf.urdf, so re-run this
 afterwards (it is safe to run more than once):
 
-    python openshc_ws/src/cavex/scripts/patch_urdf.py
+    python openshc_ws/src/cavex/scripts/patch_urdf.py [path/to/file.urdf]
+
+then decimate the meshes with scripts/decimate_meshes.py.
 
 What it changes:
   1. base_link: drop the geometry-less <visual>/<collision> (urdfdom rejects
@@ -19,10 +21,13 @@ What it changes:
   6. Replace the high-poly coxa/femur/tibia collision meshes with boxes
      fitted to each mesh's bounding box.
   7. Add position transmissions and the gazebo_ros_control plugin.
-  8. Point mesh URIs at package://cavex/ (Inv2URDF writes cavex_urdf).
+  8. Point mesh URIs at package://cavex/ (Inv2URDF names the package after
+     the assembly, e.g. cavex_urdf or cavex_urdf_2) and name the robot
+     cavex_urdf.
 """
 import math
 import os
+import re
 import struct
 import sys
 import xml.etree.ElementTree as ET
@@ -91,7 +96,8 @@ def sub(parent, tag, **attrs):
 
 
 def main():
-    tree = ET.parse(URDF, ET.XMLParser(target=ET.TreeBuilder(insert_comments=True)))
+    urdf = sys.argv[1] if len(sys.argv) > 1 else URDF
+    tree = ET.parse(urdf, ET.XMLParser(target=ET.TreeBuilder(insert_comments=True)))
     robot = tree.getroot()
     links = {l.get('name'): l for l in robot.findall('link')}
     joints = {j.get('name'): j for j in robot.findall('joint')}
@@ -188,14 +194,15 @@ def main():
     p = sub(g, 'plugin', name='gazebo_ros_control', filename='libgazebo_ros_control.so')
     ET.SubElement(p, 'robotNamespace').text = '/cavex'
 
-    # 8. Inv2URDF names the package cavex_urdf; this package is called cavex
+    # 8. Inv2URDF names the package after the assembly; this one is cavex
+    robot.set('name', 'cavex_urdf')
     for mesh in robot.iter('mesh'):
-        mesh.set('filename', mesh.get('filename').replace(
-            'package://cavex_urdf/', 'package://cavex/'))
+        mesh.set('filename', re.sub(r'^package://[^/]+/meshes/', 'package://cavex/meshes/',
+                                    mesh.get('filename')))
 
     ET.indent(tree, space='  ')
-    tree.write(URDF, encoding='utf-8', xml_declaration=True)
-    print('patched', URDF)
+    tree.write(urdf, encoding='utf-8', xml_declaration=True)
+    print('patched', urdf)
 
 
 if __name__ == '__main__':

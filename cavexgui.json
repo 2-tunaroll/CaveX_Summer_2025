@@ -1,6 +1,6 @@
 {
   "configById": {
-    "Indicator!1bkbmjn": {
+    "Indicator!152cnv1": {
       "path": "/syropod_remote/gait_selection.data",
       "style": "background",
       "fallbackColor": "#ff0000",
@@ -39,6 +39,78 @@
       ],
       "lichtblickPanelTitle": "Gait Selection"
     },
+    "TopicGraph!c2l8vs": {},
+    "Indicator!nnie0f": {
+      "path": "/syropod_remote/posing_mode.data",
+      "style": "background",
+      "fallbackColor": "#a0a0a0",
+      "fallbackLabel": "False",
+      "rules": [
+        {
+          "operator": "=",
+          "rawValue": "0",
+          "color": "#ff0000",
+          "label": "Off"
+        },
+        {
+          "operator": "=",
+          "rawValue": "2",
+          "color": "#225bf9",
+          "label": "Rotational"
+        },
+        {
+          "operator": "=",
+          "rawValue": "3",
+          "color": "#b4dc15",
+          "label": "Cylindrical"
+        },
+        {
+          "operator": "=",
+          "rawValue": "1",
+          "color": "#4e91c7",
+          "label": "Translational"
+        },
+        {
+          "operator": "=",
+          "rawValue": "4",
+          "color": "#840a64",
+          "label": "None"
+        }
+      ],
+      "lichtblickPanelTitle": "Posing Mode"
+    },
+    "Plot!2nj6jum": {
+      "paths": [
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/imu/data.orientation.x",
+          "enabled": true,
+          "label": "x"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/imu/data.orientation.y",
+          "enabled": true,
+          "color": "#f5774d",
+          "label": "y"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/imu/data.orientation.z",
+          "enabled": true,
+          "color": "#f7df71",
+          "label": "z"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": true,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240
+    },
     "3D!18i6zy7": {
       "layers": {
         "845139cb-26bc-40b3-8161-8ab60af4baf5": {
@@ -64,7 +136,7 @@
           "order": 1
         },
         "49c64a70-dd29-43f6-9ce5-608802cc0fe6": {
-          "visible": true,
+          "visible": false,
           "frameLocked": true,
           "label": "URDF",
           "instanceId": "49c64a70-dd29-43f6-9ce5-608802cc0fe6",
@@ -76,7 +148,7 @@
           "topic": "",
           "framePrefix": "",
           "displayMode": "visual",
-          "fallbackColor": "#c016dd",
+          "fallbackColor": "#da13fe",
           "order": 2
         },
         "e884a139-1428-4889-8a72-ed820081815f": {
@@ -92,19 +164,19 @@
           "topic": "",
           "framePrefix": "",
           "displayMode": "visual",
-          "fallbackColor": "#e30d59",
+          "fallbackColor": "#ea0f5c",
           "order": 2
         }
       },
       "cameraState": {
         "perspective": true,
-        "distance": 3.496492294465508,
-        "phi": 75.88832219269173,
-        "thetaOffset": 127.48825802556124,
+        "distance": 1.79489663860181,
+        "phi": 48.108186141268156,
+        "thetaOffset": -167.21688424246977,
         "targetOffset": [
-          0.01643063129479003,
-          -0.2142072960203833,
-          1.1753534744504552e-16
+          0.02961398834291937,
+          -0.025125899727384295,
+          2.402595231011409e-16
         ],
         "target": [
           0,
@@ -127,7 +199,7 @@
         "transforms": {
           "showLabel": false,
           "editable": false,
-          "enablePreloading": false,
+          "enablePreloading": true,
           "lineWidth": 2,
           "axisScale": 0.1
         },
@@ -137,7 +209,7 @@
       },
       "transforms": {
         "frame:odom_ideal": {
-          "visible": true
+          "visible": false
         },
         "frame:dummy_link": {
           "visible": true
@@ -159,6 +231,159 @@
         },
         "frame:AL_tip": {
           "visible": false
+        },
+        "frame:ideal/base_link": {
+          "visible": false
+        },
+        "frame:ideal/cavex_chassis_1": {
+          "visible": false
+        },
+        "frame:ideal/AL_coxa": {
+          "visible": false
+        },
+        "frame:ideal/AL_femur": {
+          "visible": false
+        },
+        "frame:ideal/AL_tibia": {
+          "visible": false
+        },
+        "frame:ideal/AL_tip": {
+          "visible": false
+        },
+        "frame:ideal/AL_foot": {
+          "visible": false
+        },
+        "frame:ideal/AR_coxa": {
+          "visible": false
+        },
+        "frame:ideal/AR_femur": {
+          "visible": false
+        },
+        "frame:ideal/AR_tibia": {
+          "visible": false
+        },
+        "frame:ideal/AR_tip": {
+          "visible": false
+        },
+        "frame:ideal/AR_foot": {
+          "visible": false
+        },
+        "frame:ideal/BL_coxa": {
+          "visible": false
+        },
+        "frame:ideal/BL_femur": {
+          "visible": false
+        },
+        "frame:ideal/BL_tibia": {
+          "visible": false
+        },
+        "frame:ideal/BL_tip": {
+          "visible": false
+        },
+        "frame:ideal/BL_foot": {
+          "visible": false
+        },
+        "frame:ideal/BR_coxa": {
+          "visible": false
+        },
+        "frame:ideal/BR_femur": {
+          "visible": false
+        },
+        "frame:ideal/BR_tibia": {
+          "visible": false
+        },
+        "frame:ideal/BR_tip": {
+          "visible": false
+        },
+        "frame:ideal/BR_foot": {
+          "visible": false
+        },
+        "frame:ideal/CL_coxa": {
+          "visible": false
+        },
+        "frame:ideal/CL_femur": {
+          "visible": false
+        },
+        "frame:ideal/CL_tibia": {
+          "visible": false
+        },
+        "frame:ideal/CL_tip": {
+          "visible": false
+        },
+        "frame:ideal/CL_foot": {
+          "visible": false
+        },
+        "frame:ideal/CR_coxa": {
+          "visible": false
+        },
+        "frame:ideal/CR_femur": {
+          "visible": false
+        },
+        "frame:ideal/CR_tibia": {
+          "visible": false
+        },
+        "frame:ideal/CR_tip": {
+          "visible": false
+        },
+        "frame:ideal/CR_foot": {
+          "visible": false
+        },
+        "frame:CR_tibia_joint": {
+          "visible": false
+        },
+        "frame:CR_femur_joint": {
+          "visible": false
+        },
+        "frame:CR_coxa_joint": {
+          "visible": false
+        },
+        "frame:CL_tibia_joint": {
+          "visible": false
+        },
+        "frame:CL_femur_joint": {
+          "visible": false
+        },
+        "frame:CL_coxa_joint": {
+          "visible": false
+        },
+        "frame:BR_tibia_joint": {
+          "visible": false
+        },
+        "frame:BR_femur_joint": {
+          "visible": false
+        },
+        "frame:BR_coxa_joint": {
+          "visible": false
+        },
+        "frame:BL_tibia_joint": {
+          "visible": false
+        },
+        "frame:BL_femur_joint": {
+          "visible": false
+        },
+        "frame:BL_coxa_joint": {
+          "visible": false
+        },
+        "frame:AL_tibia_joint": {
+          "visible": false
+        },
+        "frame:AL_femur_joint": {
+          "visible": false
+        },
+        "frame:AL_coxa_joint": {
+          "visible": false
+        },
+        "frame:AR_coxa_joint": {
+          "visible": false
+        },
+        "frame:AR_femur_joint": {
+          "visible": false
+        },
+        "frame:AR_tibia_joint": {
+          "visible": false
+        },
+        "frame:walk_plane": {
+          "visible": false
         }
       },
       "topics": {},
@@ -174,7 +399,133 @@
       "imageMode": {}
     },
     "wombat-works.Wombat Works!3kolqql": {},
-    "Indicator!6wqsae": {
+    "Plot!4a0u5ki": {
+      "paths": [
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.effort[1]",
+          "enabled": true
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.effort[2]",
+          "enabled": true,
+          "color": "#f5774d"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.effort[3]",
+          "enabled": true,
+          "color": "#f7df71"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.effort[0]",
+          "enabled": true,
+          "color": "#5cd6a9"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.effort[4]",
+          "enabled": true,
+          "color": "#61cbff"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.effort[5]",
+          "enabled": true,
+          "color": "#a395e2"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.effort[6]",
+          "enabled": true,
+          "color": "#cad660"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.effort[7]",
+          "enabled": true,
+          "color": "#4e98e2"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.effort[8]",
+          "enabled": true,
+          "color": "#f5774d"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.effort[9]",
+          "enabled": true,
+          "color": "#f7df71"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.effort[10]",
+          "enabled": true,
+          "color": "#5cd6a9"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.effort[11]",
+          "enabled": true,
+          "color": "#61cbff"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.effort[12]",
+          "enabled": true,
+          "color": "#a395e2"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.effort[13]",
+          "enabled": true,
+          "color": "#cad660"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.effort[14]",
+          "enabled": true,
+          "color": "#4e98e2"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.effort[15]",
+          "enabled": true,
+          "color": "#f5774d"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.effort[16]",
+          "enabled": true,
+          "color": "#f7df71"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.effort[17]",
+          "enabled": true,
+          "color": "#5cd6a9"
+        },
+        {
+          "timestampMethod": "receiveTime",
+          "value": "/joint_states.effort[18]",
+          "enabled": true,
+          "color": "#61cbff"
+        }
+      ],
+      "showXAxisLabels": true,
+      "showYAxisLabels": true,
+      "showLegend": false,
+      "legendDisplay": "floating",
+      "showPlotValuesInLegend": false,
+      "isSynced": true,
+      "xAxisVal": "timestamp",
+      "sidebarDimension": 240,
+      "followingViewWidth": 5
+    },
+    "Indicator!1d6809l": {
       "path": "/syropod_remote/system_state.data",
       "style": "bulb",
       "fallbackColor": "#a0a0a0",
@@ -195,19 +546,26 @@
       ]
     },
     "Tab!4hdq86d": {
-      "activeTabIdx": 1,
+      "activeTabIdx": 0,
       "tabs": [
         {
           "title": "1",
-          "layout": "Indicator!1bkbmjn"
+          "layout": "Indicator!152cnv1"
         },
         {
           "title": "2",
           "layout": "TopicGraph!c2l8vs"
+        },
+        {
+          "title": "3",
+          "layout": "Indicator!nnie0f"
+        },
+        {
+          "title": "4",
+          "layout": "Plot!2nj6jum"
         }
       ]
-    },
-    "TopicGraph!c2l8vs": {}
+    }
   },
   "globalVariables": {},
   "userNodes": {},
@@ -219,14 +577,20 @@
     "second": {
       "first": "wombat-works.Wombat Works!3kolqql",
       "second": {
-        "first": "Indicator!6wqsae",
+        "first": {
+          "first": "Plot!4a0u5ki",
+          "second": "Indicator!1d6809l",
+          "direction": "row",
+          "splitPercentage": 46.99961968134524
+        },
         "second": "Tab!4hdq86d",
-        "direction": "column"
+        "direction": "column",
+        "splitPercentage": 49.872122762148344
       },
       "direction": "column",
       "splitPercentage": 17.857142857142858
     },
     "direction": "row",
-    "splitPercentage": 70.3125
+    "splitPercentage": 40.546810273405136
   }
 }

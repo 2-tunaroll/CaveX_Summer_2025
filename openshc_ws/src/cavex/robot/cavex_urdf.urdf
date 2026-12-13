@@ -11,7 +11,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://cavex/meshes/cavex_chassis_1.STL" />
+        <mesh filename="package://cavex/meshes/cavex_chassis_1.dae" />
       </geometry>
     </visual>
     <collision>
@@ -28,14 +28,14 @@
   </joint>
   <link name="AR_coxa">
     <inertial>
-      <origin xyz="0.005570386686134798 0.010640169548874201 -0.02040410430245987" rpy="0 0 0" />
+      <origin xyz="0.005570386686134812 0.010640169548874256 -0.02040410430245987" rpy="0 0 0" />
       <mass value="0.05691779577625981" />
-      <inertia ixx="1.4872079183772075E-05" ixy="-1.782521601366716E-06" ixz="-2.440970100633648E-07" iyy="1.2758496763550783E-05" iyz="1.6880087761426256E-07" izz="1.5887410491591438E-05" />
+      <inertia ixx="1.4872079183772258E-05" ixy="-1.782521601366716E-06" ixz="-2.440970100633535E-07" iyy="1.2758496763550783E-05" iyz="1.688008776142853E-07" izz="1.5887410491591438E-05" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://cavex/meshes/AR_coxa.STL" />
+        <mesh filename="package://cavex/meshes/AR_coxa.dae" />
       </geometry>
     </visual>
     <collision>
@@ -54,14 +54,14 @@
   </joint>
   <link name="AR_femur">
     <inertial>
-      <origin xyz="0.052786977584907996 -3.967282159834246E-06 0.0002096758976988522" rpy="0 0 0" />
+      <origin xyz="0.052786977584907885 -3.967282159820368E-06 0.00020967589769894934" rpy="0 0 0" />
       <mass value="0.0643263302092059" />
-      <inertia ixx="1.67797154105268E-05" ixy="6.6894828762851666E-09" ixz="-2.551543155356527E-07" iyy="5.816343039744243E-05" iyz="-3.5943912101623245E-09" izz="5.031731439858109E-05" />
+      <inertia ixx="1.6779715410527097E-05" ixy="6.6894828763245495E-09" ixz="-2.551543155356705E-07" iyy="5.816343039744243E-05" iyz="-3.5943912101395874E-09" izz="5.0317314398580974E-05" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://cavex/meshes/AR_femur.STL" />
+        <mesh filename="package://cavex/meshes/AR_femur.dae" />
       </geometry>
     </visual>
     <collision>
@@ -72,7 +72,7 @@
     </collision>
   </link>
   <joint name="AR_femur_joint" type="revolute">
-    <origin xyz="0.012000000358070056 0.020784610311022078 -0.02090000015244768" rpy="-1.570796326794897 0 1.0471975511965985" />
+    <origin xyz="0.012000000358070112 0.02078461031102216 -0.02090000015244768" rpy="-1.570796326794897 0 1.0471975511965985" />
     <parent link="AR_coxa" />
     <child link="AR_femur" />
     <axis xyz="0 0 1" />
@@ -80,14 +80,14 @@
   </joint>
   <link name="AR_tibia">
     <inertial>
-      <origin xyz="0.07024443873807812 0.0023248413917402906 1.9075199155616968E-05" rpy="0 0 0" />
+      <origin xyz="0.07024443873807823 0.0023248413917402906 1.9075199155658585E-05" rpy="0 0 0" />
       <mass value="0.02651489103455009" />
-      <inertia ixx="6.68106073807494E-06" ixy="2.480014545528554E-06" ixz="-1.5555539353289246E-08" iyy="6.970952962910126E-05" iyz="1.1539721574879807E-10" izz="6.475146781102904E-05" />
+      <inertia ixx="6.681060738074871E-06" ixy="2.4800145455285648E-06" ixz="-1.5555539353331187E-08" iyy="6.970952962910088E-05" iyz="1.153972157295975E-10" izz="6.4751467811029E-05" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://cavex/meshes/AR_tibia.STL" />
+        <mesh filename="package://cavex/meshes/AR_tibia.dae" />
       </geometry>
     </visual>
     <collision>
@@ -98,7 +98,7 @@
     </collision>
   </link>
   <joint name="AR_tibia_joint" type="revolute">
-    <origin xyz="0.07900000000000063 0 0" rpy="0 0 0" />
+    <origin xyz="0.07900000000000051 0 0" rpy="0 0 0" />
     <parent link="AR_femur" />
     <child link="AR_tibia" />
     <axis xyz="0 0 1" />
@@ -106,15 +106,18 @@
   </joint>
   <link name="AR_tip">
     <inertial>
-      <origin xyz="0.014222376611948806 -0.0021884454964059986 -3.1114955718284515E-14" rpy="0 0 0" />
+      <origin xyz="0.014222376611948861 -0.0021884454964059934 -3.097617106394279E-14" rpy="0 0 0" />
       <mass value="0.005800603078891843" />
-      <inertia ixx="3.1028999714600333E-07" ixy="1.8243204274383987E-08" ixz="-1.2534949247549758E-18" iyy="4.260426812839798E-07" iyz="-8.107934468567508E-18" izz="4.288498254961612E-07" />
+      <inertia ixx="3.102899971460032E-07" ixy="1.824320427438048E-08" ixz="-1.2535214872031754E-18" iyy="4.2604268128416156E-07" iyz="-8.113235551707677E-18" izz="4.2884982549616107E-07" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="package://cavex/meshes/AR_tip.STL" />
       </geometry>
+      <material name="AR_tip_material">
+        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -125,7 +128,7 @@
   </link>
   <link name="AR_foot" />
   <joint name="AR_tip_joint" type="fixed">
-    <origin xyz="0.16750970815669453 -0.007451696495676606 3.1852443639093316E-05" rpy="0 0 0" />
+    <origin xyz="0.16750970815669441 -0.007451696495676579 3.185244363863538E-05" rpy="0 0 0" />
     <parent link="AR_tibia" />
     <child link="AR_tip" />
   </joint>
@@ -143,7 +146,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://cavex/meshes/CL_coxa.STL" />
+        <mesh filename="package://cavex/meshes/CL_coxa.dae" />
       </geometry>
     </visual>
     <collision>
@@ -162,14 +165,14 @@
   </joint>
   <link name="CL_femur">
     <inertial>
-      <origin xyz="-0.05278697758490761 3.967282159719754E-06 0.00020967589769893547" rpy="0 0 0" />
+      <origin xyz="-0.05278697758490761 3.967282159719754E-06 0.0002096758976989077" rpy="0 0 0" />
       <mass value="0.0643263302092059" />
       <inertia ixx="1.67797154105263E-05" ixy="6.689482876028216E-09" ixz="2.5515431553576114E-07" iyy="5.816343039744679E-05" iyz="3.5943912101823493E-09" izz="5.031731439858067E-05" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://cavex/meshes/CL_femur.STL" />
+        <mesh filename="package://cavex/meshes/CL_femur.dae" />
       </geometry>
     </visual>
     <collision>
@@ -180,7 +183,7 @@
     </collision>
   </link>
   <joint name="CL_femur_joint" type="revolute">
-    <origin xyz="-0.012000000358069987 -0.020784610311021967 -0.020900000152447914" rpy="1.5707963267948961 0 1.0471975511965979" />
+    <origin xyz="-0.012000000358070001 -0.020784610311021995 -0.020900000152447914" rpy="1.5707963267948961 0 1.0471975511965979" />
     <parent link="CL_coxa" />
     <child link="CL_femur" />
     <axis xyz="0 0 1" />
@@ -188,14 +191,14 @@
   </joint>
   <link name="CL_tibia">
     <inertial>
-      <origin xyz="-0.07024443873807779 -0.0023248413917403427 1.9075199155864586E-05" rpy="0 0 0" />
+      <origin xyz="-0.07024443873807801 -0.0023248413917403357 1.907519915569804E-05" rpy="0 0 0" />
       <mass value="0.02651489103455009" />
-      <inertia ixx="6.6810607380747735E-06" ixy="2.4800145455282653E-06" ixz="1.555553935321703E-08" iyy="6.97095296291016E-05" iyz="-1.1539721578492983E-10" izz="6.475146781102874E-05" />
+      <inertia ixx="6.681060738074776E-06" ixy="2.4800145455283157E-06" ixz="1.5555539353189094E-08" iyy="6.970952962910123E-05" iyz="-1.1539721578719898E-10" izz="6.475146781102831E-05" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://cavex/meshes/CL_tibia.STL" />
+        <mesh filename="package://cavex/meshes/CL_tibia.dae" />
       </geometry>
     </visual>
     <collision>
@@ -206,7 +209,7 @@
     </collision>
   </link>
   <joint name="CL_tibia_joint" type="revolute">
-    <origin xyz="-0.07900000000000038 0 0" rpy="0 0 0" />
+    <origin xyz="-0.07900000000000018 0 0" rpy="0 0 0" />
     <parent link="CL_femur" />
     <child link="CL_tibia" />
     <axis xyz="0 0 1" />
@@ -214,15 +217,18 @@
   </joint>
   <link name="CL_tip">
     <inertial>
-      <origin xyz="-0.01422237661194864 0.0021884454964059673 -3.1029635783573484E-14" rpy="0 0 0" />
+      <origin xyz="-0.014222376611948695 0.002188445496405962 -3.10018666554307E-14" rpy="0 0 0" />
       <mass value="0.005800603078891843" />
-      <inertia ixx="3.102899971460032E-07" ixy="1.824320427439728E-08" ixz="1.2536178932073378E-18" iyy="4.2604268128416156E-07" iyz="8.119844609741931E-18" izz="4.288498254961611E-07" />
+      <inertia ixx="3.102899971459699E-07" ixy="1.8243204274392358E-08" ixz="1.2869170025339314E-18" iyy="4.260426812839796E-07" iyz="8.122689758591628E-18" izz="4.288498254963764E-07" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="package://cavex/meshes/CL_tip.STL" />
       </geometry>
+      <material name="CL_tip_material">
+        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -233,7 +239,7 @@
   </link>
   <link name="CL_foot" />
   <joint name="CL_tip_joint" type="fixed">
-    <origin xyz="-0.16750970815669408 0.00745169649567649 3.185244363951662E-05" rpy="0 0 0" />
+    <origin xyz="-0.16750970815669414 0.00745169649567644 3.185244363898932E-05" rpy="0 0 0" />
     <parent link="CL_tibia" />
     <child link="CL_tip" />
   </joint>
@@ -251,7 +257,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://cavex/meshes/BL_coxa.STL" />
+        <mesh filename="package://cavex/meshes/BL_coxa.dae" />
       </geometry>
     </visual>
     <collision>
@@ -270,14 +276,14 @@
   </joint>
   <link name="BL_femur">
     <inertial>
-      <origin xyz="0.05278697758490736 -3.967282159792612E-06 0.0002096758976989216" rpy="0 0 0" />
+      <origin xyz="0.0527869775849073 -3.967282159792612E-06 0.0002096758976988522" rpy="0 0 0" />
       <mass value="0.0643263302092059" />
-      <inertia ixx="1.6779715410526138E-05" ixy="6.689482876206972E-09" ixz="-2.551543155359009E-07" iyy="5.816343039744534E-05" iyz="-3.5943912101300546E-09" izz="5.031731439857994E-05" />
+      <inertia ixx="1.6779715410525887E-05" ixy="6.689482876206972E-09" ixz="-2.5515431553615077E-07" iyy="5.8163430397444605E-05" iyz="-3.5943912101300546E-09" izz="5.031731439857982E-05" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://cavex/meshes/BL_femur.STL" />
+        <mesh filename="package://cavex/meshes/BL_femur.dae" />
       </geometry>
     </visual>
     <collision>
@@ -288,7 +294,7 @@
     </collision>
   </link>
   <joint name="BL_femur_joint" type="revolute">
-    <origin xyz="0.012000000358070029 -0.020784610311021967 -0.020900000152447747" rpy="-1.5707963267948961 0 -1.0471975511965974" />
+    <origin xyz="0.012000000358070056 -0.020784610311022023 -0.020900000152447747" rpy="-1.5707963267948961 0 -1.0471975511965974" />
     <parent link="BL_coxa" />
     <child link="BL_femur" />
     <axis xyz="0 0 1" />
@@ -296,14 +302,14 @@
   </joint>
   <link name="BL_tibia">
     <inertial>
-      <origin xyz="0.07024443873807795 0.0023248413917403322 1.907519915580906E-05" rpy="0 0 0" />
+      <origin xyz="0.07024443873807829 0.0023248413917403322 1.9075199155656426E-05" rpy="0 0 0" />
       <mass value="0.02651489103455009" />
-      <inertia ixx="6.68106073807469E-06" ixy="2.4800145455284864E-06" ixz="-1.5555539352967168E-08" iyy="6.970952962910199E-05" iyz="1.1539721569157718E-10" izz="6.47514678110289E-05" />
+      <inertia ixx="6.6810607380747565E-06" ixy="2.4800145455285394E-06" ixz="-1.555553935301331E-08" iyy="6.970952962910269E-05" iyz="1.1539721573941259E-10" izz="6.475146781102895E-05" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://cavex/meshes/BL_tibia.STL" />
+        <mesh filename="package://cavex/meshes/BL_tibia.dae" />
       </geometry>
     </visual>
     <collision>
@@ -314,7 +320,7 @@
     </collision>
   </link>
   <joint name="BL_tibia_joint" type="revolute">
-    <origin xyz="0.07899999999999985 0 0" rpy="0 0 0" />
+    <origin xyz="0.0789999999999996 0 0" rpy="0 0 0" />
     <parent link="BL_femur" />
     <child link="BL_tibia" />
     <axis xyz="0 0 1" />
@@ -322,15 +328,18 @@
   </joint>
   <link name="BL_tip">
     <inertial>
-      <origin xyz="0.014222376611948417 -0.0021884454964059396 -3.102962223104633E-14" rpy="0 0 0" />
+      <origin xyz="0.014222376611948473 -0.0021884454964059465 -3.0974131408605804E-14" rpy="0 0 0" />
       <mass value="0.005800603078891843" />
-      <inertia ixx="3.102899971460708E-07" ixy="1.8243204274397844E-08" ixz="-1.2278628999222675E-18" iyy="4.260426812839798E-07" iyz="-8.102601936632763E-18" izz="4.2884982549609357E-07" />
+      <inertia ixx="3.1028999714607146E-07" ixy="1.8243204274396418E-08" ixz="-1.2142572727002755E-18" iyy="4.260426812839796E-07" iyz="-8.105059877741947E-18" izz="4.2884982549632015E-07" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="package://cavex/meshes/BL_tip.STL" />
       </geometry>
+      <material name="BL_tip_material">
+        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -341,7 +350,7 @@
   </link>
   <link name="BL_foot" />
   <joint name="BL_tip_joint" type="fixed">
-    <origin xyz="0.1675097081566942 -0.007451696495676575 3.185244363946115E-05" rpy="0 0 0" />
+    <origin xyz="0.16750970815669497 -0.007451696495676587 3.1852443639252924E-05" rpy="0 0 0" />
     <parent link="BL_tibia" />
     <child link="BL_tip" />
   </joint>
@@ -359,7 +368,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://cavex/meshes/AL_coxa.STL" />
+        <mesh filename="package://cavex/meshes/AL_coxa.dae" />
       </geometry>
     </visual>
     <collision>
@@ -385,7 +394,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://cavex/meshes/AL_femur.STL" />
+        <mesh filename="package://cavex/meshes/AL_femur.dae" />
       </geometry>
     </visual>
     <collision>
@@ -411,7 +420,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://cavex/meshes/AL_tibia.STL" />
+        <mesh filename="package://cavex/meshes/AL_tibia.dae" />
       </geometry>
     </visual>
     <collision>
@@ -430,15 +439,18 @@
   </joint>
   <link name="AL_tip">
     <inertial>
-      <origin xyz="0.014222376611949084 -0.002188445496406014 -3.103998313805714E-14" rpy="0 0 0" />
+      <origin xyz="0.01422237661194925 -0.0021884454964060523 -3.103931228796292E-14" rpy="0 0 0" />
       <mass value="0.005800603078891843" />
-      <inertia ixx="3.1028999714604706E-07" ixy="1.8243204274403965E-08" ixz="-1.2539187651298052E-18" iyy="4.2604268128416156E-07" iyz="-8.111036587098403E-18" izz="4.288498254963997E-07" />
+      <inertia ixx="3.1028999714605876E-07" ixy="1.824320427440965E-08" ixz="-1.2537633339063578E-18" iyy="4.2604268128416156E-07" iyz="-8.110506802548841E-18" izz="4.288498254963997E-07" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="package://cavex/meshes/AL_tip.STL" />
       </geometry>
+      <material name="AL_tip_material">
+        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -449,7 +461,7 @@
   </link>
   <link name="AL_foot" />
   <joint name="AL_tip_joint" type="fixed">
-    <origin xyz="0.16750970815669436 -0.007451696495676268 3.1852443639131656E-05" rpy="0 0 0" />
+    <origin xyz="0.16750970815669397 -0.00745169649567623 3.1852443639129365E-05" rpy="0 0 0" />
     <parent link="AL_tibia" />
     <child link="AL_tip" />
   </joint>
@@ -467,7 +479,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://cavex/meshes/BR_coxa.STL" />
+        <mesh filename="package://cavex/meshes/BR_coxa.dae" />
       </geometry>
     </visual>
     <collision>
@@ -486,14 +498,14 @@
   </joint>
   <link name="BR_femur">
     <inertial>
-      <origin xyz="-0.052786977584907135 3.96728215974404E-06 0.00020967589769918527" rpy="0 0 0" />
+      <origin xyz="-0.05278697758490719 3.96728215974404E-06 0.00020967589769919914" rpy="0 0 0" />
       <mass value="0.0643263302092059" />
       <inertia ixx="1.6779715410526362E-05" ixy="6.689482876154305E-09" ixz="2.55154315535236E-07" iyy="5.8163430397443886E-05" iyz="3.594391210183349E-09" izz="5.031731439858007E-05" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://cavex/meshes/BR_femur.STL" />
+        <mesh filename="package://cavex/meshes/BR_femur.dae" />
       </geometry>
     </visual>
     <collision>
@@ -504,7 +516,7 @@
     </collision>
   </link>
   <joint name="BR_femur_joint" type="revolute">
-    <origin xyz="-0.012000000358070015 0.020784610311021995 -0.02090000015244777" rpy="1.5707963267948972 0 -1.0471975511965972" />
+    <origin xyz="-0.012000000358070015 0.020784610311021967 -0.02090000015244777" rpy="1.5707963267948972 0 -1.0471975511965972" />
     <parent link="BR_coxa" />
     <child link="BR_femur" />
     <axis xyz="0 0 1" />
@@ -512,14 +524,14 @@
   </joint>
   <link name="BR_tibia">
     <inertial>
-      <origin xyz="-0.07024443873807823 -0.0023248413917403878 1.907519915608935E-05" rpy="0 0 0" />
+      <origin xyz="-0.07024443873807829 -0.0023248413917403843 1.9075199156075487E-05" rpy="0 0 0" />
       <mass value="0.02651489103455009" />
-      <inertia ixx="6.681060738074659E-06" ixy="2.480014545528453E-06" ixz="1.555553935311164E-08" iyy="6.97095296291016E-05" iyz="-1.1539721573384604E-10" izz="6.475146781102958E-05" />
+      <inertia ixx="6.681060738074657E-06" ixy="2.48001454552843E-06" ixz="1.5555539353121368E-08" iyy="6.97095296291016E-05" iyz="-1.153972156948779E-10" izz="6.475146781102958E-05" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://cavex/meshes/BR_tibia.STL" />
+        <mesh filename="package://cavex/meshes/BR_tibia.dae" />
       </geometry>
     </visual>
     <collision>
@@ -530,7 +542,7 @@
     </collision>
   </link>
   <joint name="BR_tibia_joint" type="revolute">
-    <origin xyz="-0.07899999999999963 0 0" rpy="0 0 0" />
+    <origin xyz="-0.0789999999999996 0 0" rpy="0 0 0" />
     <parent link="BR_femur" />
     <child link="BR_tibia" />
     <axis xyz="0 0 1" />
@@ -538,15 +550,18 @@
   </joint>
   <link name="BR_tip">
     <inertial>
-      <origin xyz="-0.014222376611948695 0.002188445496405945 -3.103219721120598E-14" rpy="0 0 0" />
+      <origin xyz="-0.014222376611948695 0.0021884454964059465 -3.1032210763733137E-14" rpy="0 0 0" />
       <mass value="0.005800603078891843" />
-      <inertia ixx="3.102899971461161E-07" ixy="1.824320427438988E-08" ixz="1.1490674108077828E-18" iyy="4.260426812839796E-07" iyz="8.104685699653615E-18" izz="4.2884982549623005E-07" />
+      <inertia ixx="3.102899971460374E-07" ixy="1.82432042743948E-08" ixz="1.194595322094573E-18" iyy="4.2604268128416156E-07" iyz="8.107523677676563E-18" izz="4.288498254963088E-07" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="package://cavex/meshes/BR_tip.STL" />
       </geometry>
+      <material name="BR_tip_material">
+        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -557,7 +572,7 @@
   </link>
   <link name="BR_foot" />
   <joint name="BR_tip_joint" type="fixed">
-    <origin xyz="-0.16750970815669458 0.00745169649567635 3.185244363984098E-05" rpy="0 0 0" />
+    <origin xyz="-0.1675097081566947 0.0074516964956763895 3.185244363985482E-05" rpy="0 0 0" />
     <parent link="BR_tibia" />
     <child link="BR_tip" />
   </joint>
@@ -575,7 +590,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://cavex/meshes/CR_coxa.STL" />
+        <mesh filename="package://cavex/meshes/CR_coxa.dae" />
       </geometry>
     </visual>
     <collision>
@@ -601,7 +616,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://cavex/meshes/CR_femur.STL" />
+        <mesh filename="package://cavex/meshes/CR_femur.dae" />
       </geometry>
     </visual>
     <collision>
@@ -620,14 +635,14 @@
   </joint>
   <link name="CR_tibia">
     <inertial>
-      <origin xyz="-0.0702444387380784 -0.0023248413917402837 1.9075199155589524E-05" rpy="0 0 0" />
+      <origin xyz="-0.07024443873807829 -0.0023248413917402837 1.9075199155589524E-05" rpy="0 0 0" />
       <mass value="0.02651489103455009" />
-      <inertia ixx="6.68106073807478E-06" ixy="2.4800145455285538E-06" ixz="1.5555539353118406E-08" iyy="6.970952962910196E-05" iyz="-1.1539721573713576E-10" izz="6.475146781102885E-05" />
+      <inertia ixx="6.681060738074778E-06" ixy="2.480014545528508E-06" ixz="1.5555539353118406E-08" iyy="6.970952962910196E-05" iyz="-1.1539721573713576E-10" izz="6.475146781102885E-05" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://cavex/meshes/CR_tibia.STL" />
+        <mesh filename="package://cavex/meshes/CR_tibia.dae" />
       </geometry>
     </visual>
     <collision>
@@ -638,7 +653,7 @@
     </collision>
   </link>
   <joint name="CR_tibia_joint" type="revolute">
-    <origin xyz="-0.07900000000000013 0 0" rpy="0 0 0" />
+    <origin xyz="-0.07900000000000024 0 0" rpy="0 0 0" />
     <parent link="CR_femur" />
     <child link="CR_tibia" />
     <axis xyz="0 0 1" />
@@ -646,15 +661,18 @@
   </joint>
   <link name="CR_tip">
     <inertial>
-      <origin xyz="-0.014222376611948917 0.002188445496406023 -3.102519733092987E-14" rpy="0 0 0" />
+      <origin xyz="-0.014222376611948917 0.002188445496406016 -3.1024086023703074E-14" rpy="0 0 0" />
       <mass value="0.005800603078891843" />
-      <inertia ixx="3.1028999714604224E-07" ixy="1.8243204274403992E-08" ixz="1.2544218378921164E-18" iyy="4.260426812839796E-07" iyz="8.111982812090382E-18" izz="4.288498254962178E-07" />
+      <inertia ixx="3.102899971460424E-07" ixy="1.8243204274403992E-08" ixz="1.2543219178199002E-18" iyy="4.260426812839796E-07" iyz="8.11200258793801E-18" izz="4.288498254962178E-07" />
     </inertial>
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
         <mesh filename="package://cavex/meshes/CR_tip.STL" />
       </geometry>
+      <material name="CR_tip_material">
+        <color rgba="0.3137254901960784 0.3137254901960784 0.3137254901960784 1" />
+      </material>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -665,7 +683,7 @@
   </link>
   <link name="CR_foot" />
   <joint name="CR_tip_joint" type="fixed">
-    <origin xyz="-0.1675097081566947 0.007451696495676636 3.185244363906074E-05" rpy="0 0 0" />
+    <origin xyz="-0.16750970815669458 0.0074516964956766255 3.185244363905808E-05" rpy="0 0 0" />
     <parent link="CR_tibia" />
     <child link="CR_tip" />
   </joint>

@@ -52,9 +52,14 @@ RUN apt-get update -y && apt-get install -y  \
     libpcl-dev \
     libeigen3-dev \
 #Add extra dependancies here:
-    ros-noetic-foxglove-bridge \ 
+    ros-noetic-foxglove-bridge \
+    python3-pip \
 #-->
     && rm -rf /var/lib/apt/lists/*
+
+# MuJoCo for cavex/scripts/mujoco_sim.py. 3.2.3 is the last release with
+# Python 3.8 wheels (Ubuntu 20.04).
+RUN pip3 install --no-cache-dir mujoco==3.2.3
 
 
 

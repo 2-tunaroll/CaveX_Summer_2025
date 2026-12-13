@@ -3,8 +3,8 @@
   CaveX bringup: wraps the existing frankenX/OpenSHC launch unchanged and adds
   two copies of the CaveX URDF to the TF tree for visualisation in Lichtblick.
 
-    ideal/*   legs follow the controller's commands (/desired_joint_states)
-    actual/*  legs follow Dynamixel feedback (/joint_states)
+    ideal/*   legs follow the controller's commands (/desired_joint_states), uncoloured STL
+    actual/*  legs follow Dynamixel feedback (/joint_states), coloured .dae
 
   ideal hangs off SHC's base_link, so it walks around odom_ideal.
   actual hangs off odom_ideal itself: there is no real odometry yet, so it stays
@@ -14,6 +14,7 @@
   /ideal/robot_description and /actual/robot_description and toggle between them.
 
   Sim only:     roslaunch cavex cavex.launch hardware:=false
+  MuJoCo sim:   roslaunch cavex cavex.launch hardware:=false mujoco:=true
   Real robot:   roslaunch cavex cavex.launch
 
   Robot model:  cavex/robot/cavex_urdf.urdf
@@ -23,6 +24,13 @@
   <arg name="hardware" default="true" doc="Start the Dynamixel driver (publishes /joint_states)" />
   <arg name="control"  default="joy"   doc="joy | key | rqt, passed through to frankenX" />
   <arg name="bridge"   default="true"  doc="Start foxglove_bridge on port 8765 for Lichtblick" />
+  <arg name="log_effort" default="true" doc="Log joint effort per movement" />
+  <arg name="effort_csv" default="$(env HOME)/cavex_effort_log.csv" />
+  <arg name="mujoco" default="false" doc="Simulate the robot in MuJoCo (use with hardware:=false)" />
+  <arg name="mujoco_viewer" default="false" />
+  <arg name="total_mass" default="2.5" doc="Real robot mass in kg" />
+  <arg name="overload_threshold" default="1.0" doc="Sim servo shutdown: load fraction of stall torque" />
+  <arg name="overload_time" default="0.1" doc="Sim servo shutdown: 0.1 seconds above threshold" />
 
   <!-- Offset from SHC's base_link to the URDF root. cavex.yaml puts the coxa
        joints at d=0.0011, same as the URDF, so the two base_links coincide. -->
@@ -47,7 +55,8 @@
 
   <!-- Ideal tree: what the controller is commanding -->
   <group ns="ideal">
-    <param name="robot_description" command="python3 $(arg prefix_script) $(arg urdf_file) ideal/" />
+    <!-- plain (no colour) so it reads as a ghost next to the coloured actual model -->
+    <param name="robot_description" command="python3 $(arg prefix_script) $(arg urdf_file) ideal/ --plain" />
     <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
       <remap from="joint_states" to="/desired_joint_states" />
     </node>
@@ -61,9 +70,29 @@
     <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
       <remap from="joint_states" to="/joint_states" />
     </node>
-    <node pkg="tf2_ros" type="static_transform_publisher" name="base_link_to_urdf"
+    <!-- With mujoco:=true the sim publishes this transform from the simulated body pose -->
+    <node unless="$(arg mujoco)" pkg="tf2_ros" type="static_transform_publisher" name="base_link_to_urdf"
           args="$(arg urdf_offset) $(arg actual_parent) actual/base_link" />
   </group>
+
+  <!-- Per-movement joint effort (current) logger -->
+  <node if="$(arg log_effort)" pkg="cavex" type="effort_logger" name="effort_logger" output="screen">
+    <param name="csv_path" value="$(arg effort_csv)" />
+  </node>
+
+  <!-- MuJoCo stand-in for the servos (use with hardware:=false). Publishes
+       /joint_states with effort as fraction of stall torque, like the real
+       driver, the simulated body pose as TF for the actual/ model,
+       /mujoco_sim/foot_force/<leg> and /mujoco_sim/foot_force_markers. -->
+  <node if="$(arg mujoco)" pkg="cavex" type="mujoco_sim.py" name="mujoco_sim" output="screen">
+    <param name="urdf_file" value="$(arg urdf_file)" />
+    <param name="mesh_dir" value="$(find cavex)/meshes" />
+    <param name="viewer" value="$(arg mujoco_viewer)" />
+    <param name="world_frame" value="$(arg actual_parent)" />
+    <param name="total_mass" value="$(arg total_mass)" />
+    <param name="overload_threshold" value="$(arg overload_threshold)" />
+    <param name="overload_time" value="$(arg overload_time)" />
+  </node>
 
   <!-- Lichtblick connection (serves package:// meshes too) -->
   <include if="$(arg bridge)" file="$(find foxglove_bridge)/launch/foxglove_bridge.launch">
