@@ -16,6 +16,9 @@
   Sim only:     roslaunch cavex cavex.launch hardware:=false
   MuJoCo sim:   roslaunch cavex cavex.launch hardware:=false mujoco:=true
   Real robot:   roslaunch cavex cavex.launch
+  Experiment:   roslaunch cavex cavex.launch experiment:=true [exp_set:=stance]
+                  [config_file:=$(rospack find frankenX_syropod)/config/hexapod21.yaml]
+                -> ~/cavex_experiments/NNNN_<label>/ (stand up with Start, go with Triangle)
 
   Robot model:  cavex/robot/cavex_urdf.urdf
   SHC config:   cavex/config/cavex.yaml (DH parameters derived from that URDF)
@@ -24,13 +27,19 @@
   <arg name="hardware" default="true" doc="Start the Dynamixel driver (publishes /joint_states)" />
   <arg name="control"  default="joy"   doc="joy | key | rqt, passed through to frankenX" />
   <arg name="bridge"   default="true"  doc="Start foxglove_bridge on port 8765 for Lichtblick" />
-  <arg name="log_effort" default="true" doc="Log joint effort per movement" />
-  <arg name="effort_csv" default="$(optenv HOME /home/cavex)/cavex_effort_log.csv" />
   <arg name="mujoco" default="false" doc="Simulate the robot in MuJoCo (use with hardware:=false)" />
   <arg name="mujoco_viewer" default="false" />
   <arg name="total_mass" default="2.5" doc="Real measured mass in kg (14/12/26)" />
   <arg name="overload_threshold" default="1.0" doc="Sim servo shutdown: load fraction of stall torque" />
   <arg name="overload_time" default="0.1" doc="Sim servo shutdown: 0.1 seconds above threshold" />
+
+  <!-- Experiment mode: scripted movement set + dataset folder (see scripts/experiment_runner.py) -->
+  <arg name="experiment" default="false" doc="Run a predefined movement set and record a dataset" />
+  <arg name="exp_set"    default="default" doc="Movement set: cavex/config/experiments/EXP_SET.yaml" />
+  <arg name="exp_label"  default=""        doc="Folder label; empty = config file name" />
+  <arg name="exp_notes"  default=""        doc="Free text saved in meta.yaml and index.csv" />
+  <arg name="exp_dir"    default="$(optenv HOME /home/cavex)/cavex_experiments" />
+  <arg name="exp_timeseries" default="true" doc="Also save every joint_states sample" />
 
   <!-- Offset from SHC's base_link to the URDF root. cavex.yaml puts the coxa
        joints at d=0.0011, same as the URDF, so the two base_links coincide. -->
@@ -75,10 +84,23 @@
           args="$(arg urdf_offset) $(arg actual_parent) actual/base_link" />
   </group>
 
-  <!-- Per-movement joint effort (current) logger -->
-  <node if="$(arg log_effort)" pkg="cavex" type="effort_logger" name="effort_logger" output="screen">
-    <param name="csv_path" value="$(arg effort_csv)" />
-  </node>
+  <!-- Experiment mode. The overrides below come after the config is loaded, so
+       they win: every config gets commands in real units (m/s, rad/s), and
+       pressing Triangle doesn't lurch at the config's forced cruise velocity. -->
+  <group if="$(arg experiment)">
+    <param name="/syropod/parameters/velocity_input_mode" value="real" />
+    <param name="/syropod/parameters/force_cruise_velocity" value="false" />
+    <node pkg="cavex" type="experiment_runner.py" name="experiment_runner" output="screen">
+      <rosparam command="load" param="movement_set"
+                file="$(find cavex)/config/experiments/$(arg exp_set).yaml" />
+      <param name="set_name"        value="$(arg exp_set)" />
+      <param name="config_file"     value="$(arg config_file)" />
+      <param name="label"           value="$(arg exp_label)" />
+      <param name="notes"           value="$(arg exp_notes)" />
+      <param name="exp_dir"         value="$(arg exp_dir)" />
+      <param name="save_timeseries" value="$(arg exp_timeseries)" />
+    </node>
+  </group>
 
   <!-- MuJoCo stand-in for the servos (use with hardware:=false). Publishes
        /joint_states with effort as fraction of stall torque, like the real

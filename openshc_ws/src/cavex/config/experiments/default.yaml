@@ -1,0 +1,21 @@
+# Default movement set for: roslaunch cavex cavex.launch experiment:=true
+#
+# Experiment mode sets velocity_input_mode to real, so vx/vy are m/s and wz is
+# rad/s, the same physical speed whatever config is loaded. Keep speeds well
+# under the slower config's limit (cavex ~0.35 m/s, hexapod21 ~0.47 m/s) or
+# the controller clamps them and the configs no longer get equal commands.
+#
+# Each move is followed by its opposite, so one repetition ends roughly where
+# it started and every rep walks over the same patch of floor.
+
+reps: 3          # times the whole list of moves is repeated
+stand_s: 10.0    # static standing baseline before the first move (phase "stand")
+pause_s: 4.0     # zero-velocity gap after each move (phase "pause", includes wind-down)
+
+moves:
+  - {name: forward,      vx:  0.05, vy:  0.00, wz:  0.0, s: 8.0}
+  - {name: backward,     vx: -0.05, vy:  0.00, wz:  0.0, s: 8.0}
+  - {name: strafe_left,  vx:  0.00, vy:  0.05, wz:  0.0, s: 8.0}
+  - {name: strafe_right, vx:  0.00, vy: -0.05, wz:  0.0, s: 8.0}
+  - {name: turn_ccw,     vx:  0.00, vy:  0.00, wz:  0.2, s: 8.0}
+  - {name: turn_cw,      vx:  0.00, vy:  0.00, wz: -0.2, s: 8.0}

@@ -1,18 +1,13 @@
 cmake_minimum_required(VERSION 3.0.2)
 project(cavex)
 
-find_package(catkin REQUIRED COMPONENTS roscpp sensor_msgs geometry_msgs)
+find_package(catkin REQUIRED COMPONENTS message_generation std_msgs)
 
-catkin_package()
+# Live experiment state for Lichtblick (scripts/experiment_runner.py)
+add_message_files(FILES ExperimentStatus.msg)
+generate_messages(DEPENDENCIES std_msgs)
 
-include_directories(${catkin_INCLUDE_DIRS})
-
-add_executable(effort_logger effort_logger/src/effort_logger.cpp)
-target_link_libraries(effort_logger ${catkin_LIBRARIES})
-
-install(TARGETS effort_logger
-  RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
-)
+catkin_package(CATKIN_DEPENDS message_runtime std_msgs)
 
 install(
   DIRECTORY config launch meshes robot rviz scripts

@@ -1,0 +1,9 @@
+# Static stance test: no walking, just a long standing baseline.
+# Isolates the holding load set by stance geometry (femur moment arm), which
+# is the main effort difference expected between configs.
+#   roslaunch cavex cavex.launch experiment:=true exp_set:=stance
+
+reps: 1
+stand_s: 30.0
+pause_s: 0.0
+moves: []
