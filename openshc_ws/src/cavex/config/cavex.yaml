@@ -110,9 +110,9 @@ syropod:
     # radius 0.34, which puts each leg at ~87% of full reach. With clearance 0.120 and radius 0.32
     # a standing leg is at ~75% reach (femur 0.48, tibia -1.62), and +-0.06 body z posing stays
     # inside the joint limits (femur -0.26..1.19, tibia -2.09..-0.91).
-    body_clearance:       0.120
+    body_clearance:       0.150
     step_frequency: {default: 1.0, min: 0.001, max: 5.0, step: 0.1} #Reconfigurable
-    swing_height:         {default:  0.060, min:  0.010, max:  0.200, step:  0.010} #Reconfigurable
+    swing_height:         {default:  0.100, min:  0.010, max:  0.200, step:  0.010} #Reconfigurable
     swing_width:          {default:  0.000, min: -0.300, max:  0.300, step:  0.010} #Reconfigurable
     step_depth:           {default:  0.000, min:  0.000, max:  0.000, step:  0.000} #Reconfigurable
     stance_span_modifier: {default:  0.000, min: -1.000, max:  1.000, step:  0.100} #Reconfigurable

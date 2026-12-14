@@ -51,7 +51,8 @@
 
   <arg name="urdf_file" value="$(find cavex)/robot/cavex_urdf.urdf" />
   <arg name="prefix_script" value="$(find cavex)/scripts/prefix_urdf.py" />
-  <arg name="config_file" default="$(find cavex)/config/cavex.yaml" />
+  <arg name="config_file" default="$(find cavex)/config/cavex.yaml" /> 
+  <!-- <arg name="config_file" default="$(find frankenX_syropod)/config/hexapod21.yaml" /> -->
 
   <!-- Hardware driver (same as launch_app/launch_scripts/cavex_gait.sh) -->
   <include if="$(arg hardware)" file="$(find hexapod22)/launch/dynamixel_interface_controller.launch" />
