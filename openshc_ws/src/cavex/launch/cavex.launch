@@ -28,7 +28,7 @@
   <arg name="effort_csv" default="$(env HOME)/cavex_effort_log.csv" />
   <arg name="mujoco" default="false" doc="Simulate the robot in MuJoCo (use with hardware:=false)" />
   <arg name="mujoco_viewer" default="false" />
-  <arg name="total_mass" default="2.5" doc="Real robot mass in kg" />
+  <arg name="total_mass" default="2.5" doc="Real measured mass in kg (14/12/26)" />
   <arg name="overload_threshold" default="1.0" doc="Sim servo shutdown: load fraction of stall torque" />
   <arg name="overload_time" default="0.1" doc="Sim servo shutdown: 0.1 seconds above threshold" />
 
