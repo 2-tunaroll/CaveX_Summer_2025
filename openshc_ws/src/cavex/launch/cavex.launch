@@ -25,7 +25,7 @@
   <arg name="control"  default="joy"   doc="joy | key | rqt, passed through to frankenX" />
   <arg name="bridge"   default="true"  doc="Start foxglove_bridge on port 8765 for Lichtblick" />
   <arg name="log_effort" default="true" doc="Log joint effort per movement" />
-  <arg name="effort_csv" default="$(env HOME)/cavex_effort_log.csv" />
+  <arg name="effort_csv" default="$(optenv HOME /home/cavex)/cavex_effort_log.csv" />
   <arg name="mujoco" default="false" doc="Simulate the robot in MuJoCo (use with hardware:=false)" />
   <arg name="mujoco_viewer" default="false" />
   <arg name="total_mass" default="2.5" doc="Real measured mass in kg (14/12/26)" />
