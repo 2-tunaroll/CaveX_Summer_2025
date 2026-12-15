@@ -18,6 +18,7 @@ Each run writes <exp_dir>/<NNNN>_<label>/ containing:
   joints.csv      one row per segment x joint
   timeseries.csv  every /joint_states sample, wide format, for re-analysis
   imu.csv         every /imu/data sample (attitude, rates, acceleration)
+  loadcell.csv    every /loadcell/raw sample (NAU7802 ADC counts)
   meta.yaml       config, git commit, movement set, status, servo covariates
   config.yaml     copy of the robot config file that was loaded
   params.yaml     /syropod parameters as the controller actually had them
@@ -49,6 +50,10 @@ Units
     yaw_rate_mean    measured turn rate (rad/s), compare with cmd_wz
     rock_rms         roll+pitch angular rate RMS (rad/s): rocking
     vib_rms          linear acceleration RMS, gravity removed (m/s^2): jerkiness
+  Load cell (NAU7802 /loadcell/raw, blank if no data). Raw signed 24-bit ADC counts,
+  not tared or scaled: subtract the "stand" segment (or a no-load run) and apply
+  the calibration factor in analysis.
+    loadcell_mean/std/min/max   over the segment (counts)
 """
 
 import csv
@@ -65,12 +70,13 @@ import rospy
 import yaml
 from geometry_msgs.msg import Twist
 from sensor_msgs.msg import Imu, JointState
-from std_msgs.msg import Int8
+from std_msgs.msg import Int8, Int32
 
 try:
     from cavex.msg import ExperimentStatus
 except ImportError:  # package not rebuilt yet: run without live topics
     ExperimentStatus = None
+HAS_LOADCELL_FIELDS = ExperimentStatus is not None and "loadcell_mean" in ExperimentStatus.__slots__
 
 try:
     from dynamixel_interface.msg import ServoDiags
@@ -137,6 +143,10 @@ class Segment:
         self.yaw_rate_sum = 0.0
         self.rock_sq = 0.0
         self.vib_sq = 0.0
+        self.lc_n = 0
+        self.lc_ref = None        # first sample: sums are taken about it so the variance keeps
+        self.lc_sum = self.lc_sq = 0.0   # its precision when the offset is large and the noise small
+        self.lc_min = self.lc_max = None
         self.voltage_sum = 0.0
         self.voltage_n = 0
         self.temp_max = None
@@ -152,6 +162,14 @@ class Segment:
             return math.degrees(m), math.degrees(math.sqrt(max(sq / n - m * m, 0.0)))
         return mean_std(self.roll_sum, self.roll_sq) + mean_std(self.pitch_sum, self.pitch_sq) + (
             self.yaw_rate_sum / n, math.sqrt(self.rock_sq / n), math.sqrt(self.vib_sq / n))
+
+    def loadcell_stats(self):
+        """(mean, std, min, max) in raw counts, or Nones."""
+        n = self.lc_n
+        if n == 0:
+            return (None,) * 4
+        m = self.lc_sum / n
+        return self.lc_ref + m, math.sqrt(max(self.lc_sq / n - m * m, 0.0)), self.lc_min, self.lc_max
 
     @property
     def duration(self):
@@ -172,6 +190,8 @@ class Recorder:
         self.ts_joints = None
         self.imu_writer = None
         self.imu_total = 0
+        self.lc_writer = None
+        self.lc_total = 0
         self.latest = {}          # joint -> (tracking error or None, |load|), newest sample
         self.voltage_first = self.voltage_last = None
         self.temp_first = self.temp_last = None
@@ -186,6 +206,11 @@ class Recorder:
         self.imu_writer.writerow(["t", "segment", "phase", "motion", "rep", "roll_deg", "pitch_deg",
                                   "wx", "wy", "wz", "ax", "ay", "az"])
 
+    def open_loadcell(self, path):
+        self.lc_file = open(path, "w", newline="")
+        self.lc_writer = csv.writer(self.lc_file)
+        self.lc_writer.writerow(["t", "segment", "phase", "motion", "rep", "raw"])
+
     def close_timeseries(self):
         with self.lock:
             if self.ts_writer is not None:
@@ -194,6 +219,9 @@ class Recorder:
             if self.imu_writer is not None:
                 self.imu_file.close()
                 self.imu_writer = None
+            if self.lc_writer is not None:
+                self.lc_file.close()
+                self.lc_writer = None
 
     def begin(self, phase, motion, rep, cmd, t):
         with self.lock:
@@ -277,6 +305,25 @@ class Recorder:
                      _fmt(math.degrees(roll), 4), _fmt(math.degrees(pitch), 4)]
                     + [_fmt(v) for v in w] + [_fmt(v) for v in a])
 
+    def on_loadcell(self, t, raw):
+        """raw = signed ADC counts from the NAU7802."""
+        with self.lock:
+            seg = self.current
+            if seg is None:
+                return
+            if seg.lc_ref is None:
+                seg.lc_ref = raw
+                seg.lc_min = seg.lc_max = raw
+            d = raw - seg.lc_ref
+            seg.lc_n += 1
+            seg.lc_sum += d
+            seg.lc_sq += d * d
+            seg.lc_min = min(seg.lc_min, raw)
+            seg.lc_max = max(seg.lc_max, raw)
+            self.lc_total += 1
+            if self.lc_writer is not None:
+                self.lc_writer.writerow([_fmt(t - self.t0), seg.index, seg.phase, seg.motion, seg.rep, raw])
+
     def on_diagnostics(self, voltages, temps):
         if not voltages:
             return
@@ -304,6 +351,7 @@ SUMMARY_COLS = [
     "overload_s", "track_rms", "track_max", "track_max_joint",
     "roll_mean_deg", "roll_std_deg", "pitch_mean_deg", "pitch_std_deg",
     "yaw_rate_mean", "rock_rms", "vib_rms", "voltage_mean", "temp_max",
+    "loadcell_mean", "loadcell_std", "loadcell_min", "loadcell_max",
 ]
 
 JOINT_COLS = [
@@ -314,6 +362,7 @@ JOINT_COLS = [
 
 IMU_KEYS = ["roll_mean_deg", "roll_std_deg", "pitch_mean_deg", "pitch_std_deg",
             "yaw_rate_mean", "rock_rms", "vib_rms"]
+LOADCELL_KEYS = ["loadcell_mean", "loadcell_std", "loadcell_min", "loadcell_max"]
 
 
 def segment_metrics(s, now=None):
@@ -340,6 +389,7 @@ def segment_metrics(s, now=None):
         "temp_max": s.temp_max,
     }
     m.update(zip(IMU_KEYS, s.imu_stats()))
+    m.update(zip(LOADCELL_KEYS, s.loadcell_stats()))
     return m
 
 
@@ -358,7 +408,7 @@ def write_summary(path, exp_id, label, segments, t0):
                 _fmt(m["overload_s"], 3), _fmt(m["track_rms"]), _fmt(m["track_max"]), m["track_max_joint"],
             ] + [_fmt(m[k], 4) for k in IMU_KEYS] + [
                 _fmt(m["voltage_mean"], 3), _fmt(m["temp_max"]),
-            ])
+            ] + [_fmt(m[k], 1) for k in LOADCELL_KEYS])
 
 
 def write_joints(path, exp_id, label, segments):
@@ -461,6 +511,8 @@ class ExperimentRunner:
         rospy.Subscriber("/desired_joint_states", JointState, self._desired_cb, queue_size=200)
         self.imu_topic = rospy.get_param("~imu_topic", "/imu/data")
         rospy.Subscriber(self.imu_topic, Imu, self._imu_cb, queue_size=200)
+        self.loadcell_topic = rospy.get_param("~loadcell_topic", "/loadcell/raw")
+        rospy.Subscriber(self.loadcell_topic, Int32, self._loadcell_cb, queue_size=200)
         if ServoDiags is not None:
             rospy.Subscriber("/servo_diagnostics", ServoDiags, self._diag_cb, queue_size=5)
         rospy.on_shutdown(self._on_shutdown)
@@ -494,6 +546,9 @@ class ExperimentRunner:
         pitch = math.asin(max(-1.0, min(1.0, 2 * (q.w * q.y - q.z * q.x))))
         w, a = msg.angular_velocity, msg.linear_acceleration
         self.rec.on_imu(rospy.get_time(), roll, pitch, (w.x, w.y, w.z), (a.x, a.y, a.z))
+
+    def _loadcell_cb(self, msg):
+        self.rec.on_loadcell(rospy.get_time(), msg.data)
 
     def _diag_cb(self, msg):
         self.rec.on_diagnostics([d.voltage for d in msg.diagnostics],
@@ -587,6 +642,10 @@ class ExperimentRunner:
             if self.rec.imu_total == 0:
                 rospy.logwarn("No IMU data on %s: IMU columns will be blank (is the IMU node running?)",
                               self.imu_topic)
+            if self.rec.lc_total == 0:
+                rospy.logwarn("No load cell data on %s: load cell columns will be blank "
+                              "(roslaunch loadcell_nau7802 loadcell.launch, or loadcell:=true)",
+                              self.loadcell_topic)
             for rep in range(1, self.reps + 1):
                 for move in self.moves:
                     if not ok:
@@ -626,6 +685,9 @@ class ExperimentRunner:
                 setattr(msg, key, nan if m[key] is None else m[key])
             msg.effort_peak_joint = m["effort_peak_joint"]
             msg.track_max_joint = m["track_max_joint"]
+            if HAS_LOADCELL_FIELDS:  # message rebuilt with the load cell fields
+                for key in ("loadcell_mean", "loadcell_std"):
+                    setattr(msg, key, nan if m[key] is None else m[key])
         return msg
 
     def _publish_live(self):
@@ -653,6 +715,7 @@ class ExperimentRunner:
         if self.save_timeseries:
             self.rec.open_timeseries(os.path.join(self.run_dir, "timeseries.csv"))
             self.rec.open_imu(os.path.join(self.run_dir, "imu.csv"))
+            self.rec.open_loadcell(os.path.join(self.run_dir, "loadcell.csv"))
         if self.config_file and os.path.isfile(self.config_file):
             shutil.copy(self.config_file, os.path.join(self.run_dir, "config.yaml"))
         # Read now, not at shutdown: after Ctrl-C the master may already be gone
@@ -708,6 +771,7 @@ class ExperimentRunner:
                 "body_clearance": params.get("body_clearance"),
             },
             "imu": {"topic": self.imu_topic, "samples": self.rec.imu_total},
+            "loadcell": {"topic": self.loadcell_topic, "samples": self.rec.lc_total},
             "movement_set": dict(self.set, name=self.set_name),
             "servo": {k: (round(v, 3) if v is not None else None) for k, v in {
                 "voltage_start": self.rec.voltage_first, "voltage_end": self.rec.voltage_last,
@@ -722,6 +786,7 @@ class ExperimentRunner:
                 "yaw_rate_mean": "rad/s, measured, compare with cmd_wz",
                 "rock_rms": "rad/s, roll+pitch angular rate RMS",
                 "vib_rms": "m/s^2, linear acceleration RMS with gravity removed",
+                "loadcell": "NAU7802 raw signed 24-bit ADC counts (gain 128), not tared or scaled",
             },
         }
         with open(os.path.join(self.run_dir, "meta.yaml"), "w") as f:

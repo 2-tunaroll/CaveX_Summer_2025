@@ -40,6 +40,8 @@
   <arg name="exp_notes"  default=""        doc="Free text saved in meta.yaml and index.csv" />
   <arg name="exp_dir"    default="$(optenv HOME /home/cavex)/cavex_experiments" />
   <arg name="exp_timeseries" default="true" doc="Also save every joint_states sample" />
+  <arg name="loadcell" default="false"
+       doc="Start the NAU7802 load cell node (/loadcell/raw). Needs loadcell_ws built and sourced as an overlay" />
 
   <!-- Offset from SHC's base_link to the URDF root. cavex.yaml puts the coxa
        joints at d=0.0011, same as the URDF, so the two base_links coincide. -->
@@ -102,6 +104,10 @@
       <param name="save_timeseries" value="$(arg exp_timeseries)" />
     </node>
   </group>
+
+  <!-- Load cell (loadcell_ws/src/loadcell_nau7802). The experiment runner records
+       /loadcell/raw whenever it is published, however the node was started. -->
+  <include if="$(arg loadcell)" file="$(find loadcell_nau7802)/launch/loadcell.launch" />
 
   <!-- MuJoCo stand-in for the servos (use with hardware:=false). Publishes
        /joint_states with effort as fraction of stall torque, like the real

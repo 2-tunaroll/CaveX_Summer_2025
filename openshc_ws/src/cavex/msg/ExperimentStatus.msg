@@ -39,3 +39,6 @@ float32 vib_rms             # m/s^2
 
 float32 voltage_mean        # NaN when no servo diagnostics
 float32 temp_max
+
+float32 loadcell_mean       # raw NAU7802 ADC counts, not tared; NaN when no load cell data
+float32 loadcell_std
