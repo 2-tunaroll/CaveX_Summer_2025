@@ -1,0 +1,6 @@
+<launch>
+    <node ns="loadcell" name="loadcell_node" pkg="loadcell_nau7802" type="nau7802_node.py" output="screen" respawn="true" respawn_delay="2">
+        <param name="device" type="string" value="/dev/i2c-1"/>
+        <param name="address" type="int" value="42"/> <!-- 0x2A == 42 is the fixed address of the NAU7802 -->
+    </node>
+</launch>
