@@ -6,9 +6,7 @@ The load cell is read by a NAU7802 24-bit ADC on I2C bus 1 (`/dev/i2c-1`) at the
 
 This should print a chip address at 2a. Note that the i2c-tools ubuntu package is required for the above command.
 
-The node needs smbus2:
-
-```$ pip3 install smbus2```
+The node uses only the Python standard library (it opens `/dev/i2c-1` directly), so nothing needs installing.
 
 ## Running
 

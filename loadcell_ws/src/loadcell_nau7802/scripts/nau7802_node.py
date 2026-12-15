@@ -2,13 +2,15 @@
 """NAU7802 load cell ADC -> ROS. Publishes raw signed 24-bit counts on /loadcell/raw (std_msgs/Int32).
 
 No tare or scaling yet: watch the raw numbers first, then work out offset and scale.
+Talks to /dev/i2c-N directly (standard library only, nothing to install).
 Setup follows SparkFun's NAU7802 library defaults: internal LDO 3.3 V, gain 128, 80 samples/s.
 """
 
+import fcntl
+import os
 import time
 
 import rospy
-from smbus2 import SMBus
 from std_msgs.msg import Int32
 
 # Registers
@@ -26,6 +28,27 @@ RR, PUD, PUA, PUR, CS, CR, AVDDS = 0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x80
 CALS, CAL_ERR = 0x04, 0x08
 
 
+I2C_SLAVE = 0x0703   # ioctl: set the address for following read()/write() on the bus file
+
+
+class I2CDevice:
+    """Minimal register access on one I2C address."""
+
+    def __init__(self, device, address):
+        self.fd = os.open(device, os.O_RDWR)
+        fcntl.ioctl(self.fd, I2C_SLAVE, address)
+
+    def read(self, reg, n=1):
+        os.write(self.fd, bytes([reg]))
+        return os.read(self.fd, n)
+
+    def write(self, reg, value):
+        os.write(self.fd, bytes([reg, value]))
+
+    def close(self):
+        os.close(self.fd)
+
+
 def wait_for(condition, timeout, what):
     end = time.time() + timeout
     while not condition():
@@ -35,15 +58,14 @@ def wait_for(condition, timeout, what):
 
 
 class NAU7802:
-    def __init__(self, bus, address):
-        self.bus = bus
-        self.addr = address
+    def __init__(self, dev):
+        self.dev = dev
 
     def read(self, reg):
-        return self.bus.read_byte_data(self.addr, reg)
+        return self.dev.read(reg)[0]
 
     def write(self, reg, value):
-        self.bus.write_byte_data(self.addr, reg, value)
+        self.dev.write(reg, value)
 
     def begin(self):
         # Reset all registers, then power up digital + analog and wait for "power up ready"
@@ -73,7 +95,7 @@ class NAU7802:
         return bool(self.read(PU_CTRL) & CR)
 
     def raw(self):
-        b2, b1, b0 = self.bus.read_i2c_block_data(self.addr, ADCO_B2, 3)
+        b2, b1, b0 = self.dev.read(ADCO_B2, 3)
         value = (b2 << 16) | (b1 << 8) | b0
         return value - (1 << 24) if value & 0x800000 else value   # 24-bit two's complement
 
@@ -84,8 +106,9 @@ def main():
     address = rospy.get_param("~address", 0x2A)
     pub = rospy.Publisher("raw", Int32, queue_size=10)
 
-    with SMBus(device) as bus:
-        adc = NAU7802(bus, address)
+    dev = I2CDevice(device, address)
+    try:
+        adc = NAU7802(dev)
         adc.begin()
         rospy.loginfo("NAU7802 at 0x%02X on %s ready, publishing on %s",
                       address, device, rospy.resolve_name("raw"))
@@ -98,6 +121,8 @@ def main():
             except OSError as e:
                 rospy.logwarn_throttle(1.0, "NAU7802 I2C error: %s" % e)
                 time.sleep(0.01)
+    finally:
+        dev.close()
 
 
 if __name__ == "__main__":
