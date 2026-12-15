@@ -5,9 +5,11 @@ Started by:  roslaunch cavex cavex.launch experiment:=true [exp_set:=default]
              [config_file:=...] [exp_label:=...] [exp_notes:="..."]
 
 Operator procedure:
-  1. Stand the robot up with the joystick (Start).
-  2. Press Triangle (cruise control). The runner takes over, records a standing
-     baseline, then drives every move in the movement set.
+  1. Bring the system up (Back) and leave the robot on the ground (PACKED or READY).
+     If the movement set has standup_s: 0, stand it up yourself first (Start).
+  2. Press Triangle (cruise control). The runner takes over, stands the robot up
+     (segment "standup", if standup_s > 0), records a standing baseline, then
+     drives every move in the movement set.
   Press Triangle again at any time to abort: the joystick gets control back and
   everything recorded so far is still saved (status: aborted).
 
@@ -28,7 +30,8 @@ Live topics (for Lichtblick / rostopic echo):
   /experiment/joints          sensor_msgs/JointState, 20 Hz: position = tracking error
                               (rad), effort = |load|, per joint
 
-A segment is one phase of the run: "stand" (baseline), "move" (velocity
+A segment is one phase of the run: "standup" (ground to walking stance, ends when the
+controller reports RUNNING on /shc/robot_state), "stand" (baseline), "move" (velocity
 commanded) or "pause" (zero velocity after a move, includes the wind-down).
 Every CSV row carries exp_id and label, so files from several runs can be
 concatenated directly.
@@ -76,6 +79,7 @@ except ImportError:  # sim-only machines may not have the driver built
 
 CRUISE_EXTERNAL = -1
 ROBOT_RUNNING = 2
+ROBOT_STATES = {-2: "OFF", -1: "UNKNOWN", 0: "PACKED", 1: "READY", 2: "RUNNING"}
 PUBLISH_HZ = 20
 OVERLOAD = 0.8   # |load| at or above this counts as near-stall time
 MAX_DT = 0.2     # sample gaps longer than this are not integrated (dropped data)
@@ -421,13 +425,15 @@ class ExperimentRunner:
         self.save_timeseries = rospy.get_param("~save_timeseries", True)
 
         self.reps = int(self.set.get("reps", 1))
+        self.standup_s = float(self.set.get("standup_s", 0.0))  # time limit for standing up; 0 = skip
         self.stand_s = float(self.set.get("stand_s", 10.0))
         self.pause_s = float(self.set.get("pause_s", 4.0))
         self.moves = self.set.get("moves", []) or []
 
         self.rec = Recorder()
         self.cruise_mode = None
-        self.robot_state = None
+        self.robot_state = None   # requested by the remote
+        self.shc_state = None     # actual, from the controller (None: SHC too old to publish it)
         self.finalised = False
         self.final_lock = threading.Lock()
         self.run_dir = None
@@ -436,6 +442,7 @@ class ExperimentRunner:
         self.status = "not_started"
 
         self.pub = rospy.Publisher("/syropod_remote/external_body_velocity", Twist, queue_size=1)
+        self.state_pub = rospy.Publisher("/syropod_remote/external_robot_state", Int8, queue_size=1)
         self.joints_pub = rospy.Publisher("/experiment/joints", JointState, queue_size=1)
         if ExperimentStatus is not None:
             self.status_pub = rospy.Publisher("/experiment/status", ExperimentStatus, queue_size=1)
@@ -445,10 +452,11 @@ class ExperimentRunner:
             self.status_pub = self.result_pub = None
             rospy.logwarn("cavex/ExperimentStatus not built (run catkin_make): "
                           "/experiment/status and /experiment/segment_result are disabled")
-        self.segment_count = 1 + self.reps * len(self.moves) * (2 if self.pause_s > 0 else 1)
+        self.segment_count = (2 if self.standup_s > 0 else 1) + self.reps * len(self.moves) * (2 if self.pause_s > 0 else 1)
         self.planned_s = 0.0
         rospy.Subscriber("/syropod_remote/cruise_control_mode", Int8, self._cruise_cb)
         rospy.Subscriber("/syropod_remote/robot_state", Int8, self._state_cb)
+        rospy.Subscriber("/shc/robot_state", Int8, self._shc_state_cb)
         rospy.Subscriber("/joint_states", JointState, self._joint_cb, queue_size=200)
         rospy.Subscriber("/desired_joint_states", JointState, self._desired_cb, queue_size=200)
         self.imu_topic = rospy.get_param("~imu_topic", "/imu/data")
@@ -470,6 +478,9 @@ class ExperimentRunner:
 
     def _state_cb(self, msg):
         self.robot_state = msg.data
+
+    def _shc_state_cb(self, msg):
+        self.shc_state = msg.data
 
     def _joint_cb(self, msg):
         self.rec.on_joint_state(rospy.get_time(), msg.name, msg.position, msg.effort)
@@ -511,16 +522,53 @@ class ExperimentRunner:
         return True
 
     def _wait_for_external(self):
-        rospy.loginfo("Experiment '%s' (%s): stand the robot up (Start), then press Triangle",
-                      self.label, self.set_name)
+        if self.standup_s > 0:
+            rospy.loginfo("Experiment '%s' (%s): leave the robot on the ground, press Triangle: "
+                          "the runner stands it up", self.label, self.set_name)
+        else:
+            rospy.loginfo("Experiment '%s' (%s): stand the robot up (Start), then press Triangle",
+                          self.label, self.set_name)
         warned = False
         while not self._external():
             self._send()  # zeros keep flowing so the remote switches to EXTERNAL without moving
-            if self.robot_state is not None and self.robot_state != ROBOT_RUNNING and not warned:
+            if (self.standup_s <= 0 and self.robot_state is not None
+                    and self.robot_state != ROBOT_RUNNING and not warned):
                 rospy.logwarn("Robot is not RUNNING yet (state %d)", self.robot_state)
                 warned = True
             self._publish_live()
             self.rate.sleep()
+
+    def _standup(self):
+        """Request RUNNING and record the transition as segment "standup".
+        False if the operator aborted or the controller did not get there within standup_s."""
+        state = self.shc_state if self.shc_state is not None else self.robot_state
+        if state == ROBOT_RUNNING:
+            rospy.logwarn("Robot is already RUNNING: skipping the standup segment")
+            self.segment_count -= 1
+            return True
+        rospy.loginfo("Standing up from %s", ROBOT_STATES.get(state, "unknown state"))
+        self._publish_result(self.rec.begin("standup", "standup", 0, (0.0, 0.0, 0.0), rospy.get_time()))
+        self.planned_s = self.standup_s
+        start = rospy.get_time()
+        while rospy.get_time() - start < self.standup_s:
+            if not self._external():
+                self._send()
+                return False
+            self.state_pub.publish(Int8(ROBOT_RUNNING))
+            self._send()
+            self._publish_live()
+            if self.shc_state == ROBOT_RUNNING:
+                rospy.loginfo("Stood up in %.1f s", rospy.get_time() - start)
+                return True
+            self.rate.sleep()
+        if self.shc_state is None:
+            # Controller predates /shc/robot_state: the segment is simply the full standup_s window
+            rospy.logwarn("No /shc/robot_state (rebuild syropod_highlevel_controller): "
+                          "assuming the robot is up after %.1f s", self.standup_s)
+            return True
+        rospy.logerr("Robot did not reach RUNNING within standup_s = %.1f s (state %s): aborting",
+                     self.standup_s, ROBOT_STATES.get(self.shc_state, self.shc_state))
+        return False
 
     def _segment(self, phase, motion, rep, cmd, seconds):
         self._publish_result(self.rec.begin(phase, motion, rep, cmd, rospy.get_time()))
@@ -533,7 +581,9 @@ class ExperimentRunner:
             self._wait_for_external()
             self._open_dataset()
             self.status = "running"
-            ok = self._segment("stand", "stand", 0, (0.0, 0.0, 0.0), self.stand_s)
+            ok = self._standup() if self.standup_s > 0 else True
+            if ok:
+                ok = self._segment("stand", "stand", 0, (0.0, 0.0, 0.0), self.stand_s)
             if self.rec.imu_total == 0:
                 rospy.logwarn("No IMU data on %s: IMU columns will be blank (is the IMU node running?)",
                               self.imu_topic)

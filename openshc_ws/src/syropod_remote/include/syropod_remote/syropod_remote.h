@@ -217,6 +217,10 @@ public:
   /// Body velocity data from external source.
   /// @param[in] twist Input body velocity message data
   void externalBodyVelocityCallback(const geometry_msgs::Twist &twist);
+
+  /// Requested robot state from an external source (e.g. experiment_runner), honoured only in CRUISE_CONTROL_EXTERNAL.
+  /// @param[in] state Requested RobotState
+  void externalRobotStateCallback(const std_msgs::Int8 &state);
   
   /// Pose velocity data from external source.
   /// @param[in] twist Input pose velocity message data
@@ -243,6 +247,7 @@ private:
   ros::Subscriber control_method_sub_;            ///< Subscriber for topic "syropod_remote/control_method"  
   
   ros::Subscriber external_body_velocity_sub_;     ///< Subscriber for topic "/syropod_remote/external_body_velocity"
+  ros::Subscriber external_robot_state_sub_;       ///< Subscriber for topic "/syropod_remote/external_robot_state"
   ros::Subscriber external_pose_velocity_sub_;     ///< Subscriber for topic "/syropod_remote/external_pose_velocity"
   
   ros::Publisher desired_velocity_pub_;            ///< Publisher for topic "/syropod_remote/desired_velocity"

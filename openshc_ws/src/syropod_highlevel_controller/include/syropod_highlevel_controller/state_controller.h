@@ -125,6 +125,9 @@ public:
   /// Publishes current desired linear and angular body velocity for debugging.
   void publishVelocity(void);
 
+  /// Publishes the controller's actual robot state on /shc/robot_state (latched, on change).
+  void publishRobotState(void);
+
   /// Publishes current pose (roll, pitch, yaw, x, y, z) for debugging.
   void publishPose(void);
 
@@ -307,6 +310,8 @@ private:
   ros::Subscriber tip_state_subscriber_;   ///< Subscriber for topic /tip_states
 
   ros::Publisher desired_joint_state_publisher_; ///< Publisher for topic /desired_joint_state
+  ros::Publisher robot_state_publisher_;         ///< Publisher for topic /shc/robot_state
+  int published_robot_state_ = -100;             ///< Last value sent on /shc/robot_state
   ros::Publisher velocity_publisher_;            ///< Publisher for topic /shc/velocity
   ros::Publisher pose_publisher_;                ///< Publisher for topic /shc/pose
   ros::Publisher walkspace_publisher_;           ///< Publisher for topic /shc/walkspace

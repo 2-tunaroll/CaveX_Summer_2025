@@ -9,6 +9,8 @@
 # it started and every rep walks over the same patch of floor.
 
 reps: 3          # times the whole list of moves is repeated
+standup_s: 30.0  # stand up from the ground first (phase "standup"); time limit, the segment
+                 # ends as soon as the controller is RUNNING. 0 = operator stands it up by hand
 stand_s: 10.0    # static standing baseline before the first move (phase "stand")
 pause_s: 4.0     # zero-velocity gap after each move (phase "pause", includes wind-down)
 

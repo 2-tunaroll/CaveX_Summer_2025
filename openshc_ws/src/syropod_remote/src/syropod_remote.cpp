@@ -27,6 +27,8 @@ Remote::Remote(void)
                                             &Remote::externalBodyVelocityCallback, this);
   external_pose_velocity_sub_ = n.subscribe("syropod_remote/external_pose_velocity", 1,
                                             &Remote::externalPoseVelocityCallback, this);
+  external_robot_state_sub_ = n.subscribe("syropod_remote/external_robot_state", 1,
+                                          &Remote::externalRobotStateCallback, this);
 
   // Setup publishers 
   desired_velocity_pub_ = n.advertise<geometry_msgs::Twist>("syropod_remote/desired_velocity",1);
@@ -1167,6 +1169,17 @@ void Remote::externalBodyVelocityCallback(const geometry_msgs::Twist &twist)
   {
     cruise_control_mode_ = CRUISE_CONTROL_EXTERNAL;
     external_body_velocity_msg_ = twist;
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+void Remote::externalRobotStateCallback(const std_msgs::Int8 &state)
+{
+  // Only once the operator has handed over control (Triangle -> EXTERNAL); the triggers still override it
+  if (cruise_control_mode_ == CRUISE_CONTROL_EXTERNAL && state.data >= PACKED && state.data < ROBOT_STATE_COUNT)
+  {
+    robot_state_ = static_cast<RobotState>(state.data);
   }
 }
 

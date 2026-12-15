@@ -110,6 +110,7 @@ int main(int argc, char* argv[])
       state.loop();
       state.publishLegState();
       state.publishVelocity();
+      state.publishRobotState();
       state.publishPose();
       state.publishWalkspace();
       state.publishRotationPoseError();

@@ -88,6 +88,7 @@ StateController::StateController(void)
 
   // Set up debugging publishers
   velocity_publisher_ = n.advertise<geometry_msgs::Twist>("shc/velocity", 1000);
+  robot_state_publisher_ = n.advertise<std_msgs::Int8>("shc/robot_state", 1, true); // latched
   pose_publisher_ = n.advertise<geometry_msgs::Twist>("shc/pose", 1000);
   walkspace_publisher_ = n.advertise<std_msgs::Float32MultiArray>("shc/walkspace", 1000);
   rotation_pose_error_publisher_ = n.advertise<std_msgs::Float32MultiArray>("shc/rotation_pose_error", 1000);
@@ -891,6 +892,20 @@ void StateController::publishLegState(void)
     msg.virtual_stiffness = leg->getVirtualStiffness();
 
     leg->publishState(msg);
+  }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+void StateController::publishRobotState(void)
+{
+  // Actual controller state (syropod_remote/robot_state is only the requested one): published on change, latched
+  if (robot_state_ != published_robot_state_)
+  {
+    std_msgs::Int8 msg;
+    msg.data = static_cast<int>(robot_state_);
+    robot_state_publisher_.publish(msg);
+    published_robot_state_ = robot_state_;
   }
 }
 

@@ -38,8 +38,8 @@ import mujoco.viewer
 LEGS = ["AR", "BR", "CR", "CL", "BL", "AL"]
 
 
-def build_model(urdf_path, mesh_dir, coxa_stall, leg_stall, kp, kv, armature,
-                damping, spawn_height, total_mass=0.0):
+def build_model(urdf_path, mesh_dir, coxa_stall, leg_stall, load_per_rad,
+                no_load_speed, armature, damping, spawn_height, total_mass=0.0):
     """URDF -> MuJoCo model with floor, free base and torque-limited servos."""
     with open(urdf_path) as f:
         urdf = f.read()
@@ -101,7 +101,10 @@ def build_model(urdf_path, mesh_dir, coxa_stall, leg_stall, kp, kv, armature,
         geom.set("conaffinity", "0")
 
     # Servos: gearbox inertia (armature) + a little damping on each joint,
-    # and a position actuator capped at stall torque.
+    # and a position actuator capped at stall torque. A Dynamixel's P loop sets
+    # PWM duty (= load fraction) from the position error, so its stiffness in
+    # Nm/rad is load_per_rad * stall. Back-EMF takes away stall/no_load_speed
+    # of torque per rad/s, which is the actuator's damping.
     actuators = ET.SubElement(root, "actuator")
     joint_names = []
     for joint in root.iter("joint"):
@@ -112,7 +115,8 @@ def build_model(urdf_path, mesh_dir, coxa_stall, leg_stall, kp, kv, armature,
         joint.set("damping", str(damping))
         stall = coxa_stall if "coxa" in name else leg_stall
         ET.SubElement(actuators, "position", name=name, joint=name,
-                      kp=str(kp), kv=str(kv), ctrlrange=joint.get("range"),
+                      kp=str(load_per_rad * stall), kv=str(stall / no_load_speed),
+                      ctrlrange=joint.get("range"),
                       forcerange="%g %g" % (-stall, stall))
         joint_names.append(name)
 
@@ -157,10 +161,18 @@ def main():
     rospy.init_node("mujoco_sim")
     p = lambda name, default: rospy.get_param("~" + name, default)
 
-    # Stall torques at 12 V from the Robotis e-Manual. Lower them for a
-    # lower supply voltage (3S LiPo ~11.1 V).
-    coxa_stall = p("coxa_stall_torque", 1.5)   # 2XL430-W250
-    leg_stall = p("leg_stall_torque", 1.9)     # XC430-W240
+    # Effective stall torques. The e-Manual gives 1.8 Nm (2XC430-W250) and
+    # 1.9 Nm (XC430-W240) at 12 V; on the 3S LiPo with gearbox losses the real
+    # servos give much less, so both are derated by the same ~0.74.
+    coxa_stall = p("coxa_stall_torque", 1.3)   # 2XC430-W250
+    leg_stall = p("leg_stall_torque", 1.4)     # XC430-W240
+    # Servo stiffness as load fraction per rad of position error. Fitted from
+    # the hardware stand segments (0001-0006, 14/12/26): 3.96 +- 0.15, which
+    # matches the default Position P Gain of 640. Was kp=20 Nm/rad (10.5/rad),
+    # 2.7x too stiff: the sim tracked 3-4x better than the robot.
+    load_per_rad = p("load_per_rad", 3.9)
+    # XC430-W240 no-load speed: 70 rpm at 12 V, ~6.8 rad/s at 11.1 V.
+    no_load_speed = p("no_load_speed", 6.8)
     overload_threshold = p("overload_threshold", 1.0)  # fraction of stall
     overload_time = p("overload_time", 1.0)            # seconds above threshold
     rate_hz = p("rate", 100.0)
@@ -171,8 +183,7 @@ def main():
 
     model, joint_names, cad_mass = build_model(
         p("urdf_file", ""), p("mesh_dir", ""),
-        coxa_stall, leg_stall,
-        kp=p("kp", 20.0), kv=p("kv", 0.2),
+        coxa_stall, leg_stall, load_per_rad, no_load_speed,
         armature=p("armature", 0.005), damping=p("damping", 0.05),
         spawn_height=p("spawn_height", 0.05),
         total_mass=p("total_mass", 0.0))
