@@ -4,13 +4,17 @@
 Re-exporting from Inventor overwrites robot/cavex_urdf.urdf, so re-run this
 afterwards (it is safe to run more than once):
 
-    python openshc_ws/src/cavex/scripts/patch_urdf.py [path/to/file.urdf]
+    python openshc_ws/src/cavex/scripts/patch_urdf.py [path/to/file.urdf] [--meshes DIR]
 
-then decimate the meshes with scripts/decimate_meshes.py.
+then decimate the meshes with scripts/decimate_meshes.py. --meshes (default
+cavex/meshes) is where the export's meshes were copied to; a subfolder of
+cavex/meshes such as meshes/oneleg keeps a second model next to the first.
+Export the assembly posed at zero: nothing here corrects the pose.
 
 What it changes:
   1. base_link: drop the geometry-less <visual>/<collision> (urdfdom rejects
-     them) and the zero <inertial>.
+     them) and the zero <inertial>. Also drop joints with no parent/child
+     (newer exports add an empty base_link_joint, which MuJoCo rejects).
   2. Yaw the chassis +30 deg so +x points forward between AR and AL, matching
      the OpenSHC leg layout (AR -30, BR -90, CR -150, CL 150, BL 90, AL 30).
   3. Coxa axes 0 0 1 -> 0 0 -1 so a positive coxa angle is anticlockwise
@@ -19,12 +23,14 @@ What it changes:
   5. Add a massless <leg>_foot frame at the end of each foot, x pointing
      outwards along the leg and z up at the zero pose.
   6. Replace the high-poly coxa/femur/tibia collision meshes with boxes
-     fitted to each mesh's bounding box.
+     fitted to each mesh: the smallest box over yaws about the joint axis
+     (link z), so a bent link doesn't get a box that pokes past its foot.
   7. Add position transmissions and the gazebo_ros_control plugin.
-  8. Point mesh URIs at package://cavex/ (Inv2URDF names the package after
-     the assembly, e.g. cavex_urdf or cavex_urdf_2) and name the robot
-     cavex_urdf.
+  8. Point mesh URIs at package://cavex/meshes[/subfolder]/ (Inv2URDF names
+     the package after the assembly, e.g. cavex_urdf or cavexONELEG) and name
+     the robot cavex_urdf.
 """
+import argparse
 import math
 import os
 import re
@@ -91,12 +97,29 @@ def read_stl(path):
     return np.frombuffer(data[84:84 + n * 50], dtype=rec)['v'].reshape(-1, 3).astype(float)
 
 
+def min_box(v):
+    """Yaw (about z) and box-frame bounds of the smallest-area box around v in xy."""
+    best = None
+    for yaw in np.radians(np.arange(-45, 45, 0.25)):
+        p = v @ rpy_to_R(0, 0, yaw)               # points in the box frame
+        lo, hi = p.min(0), p.max(0)
+        area = (hi[0] - lo[0]) * (hi[1] - lo[1])
+        if best is None or area < best[0] - 1e-12:
+            best = (area, yaw, lo, hi)
+    return best[1:]
+
+
 def sub(parent, tag, **attrs):
     return ET.SubElement(parent, tag, {k: str(v) for k, v in attrs.items()})
 
 
 def main():
-    urdf = sys.argv[1] if len(sys.argv) > 1 else URDF
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('urdf', nargs='?', default=URDF)
+    ap.add_argument('--meshes', default=MESHES, help='mesh folder inside the cavex package')
+    args = ap.parse_args()
+    urdf, meshes = args.urdf, os.path.abspath(args.meshes)
+    uri = 'package://cavex/' + os.path.relpath(meshes, PKG).replace(os.sep, '/') + '/'
     tree = ET.parse(urdf, ET.XMLParser(target=ET.TreeBuilder(insert_comments=True)))
     robot = tree.getroot()
     links = {l.get('name'): l for l in robot.findall('link')}
@@ -112,6 +135,9 @@ def main():
         for el in base.findall(tag):
             base.remove(el)
     base.text = None
+    for j in robot.findall('joint'):
+        if not j.find('parent').get('link') or not j.find('child').get('link'):
+            robot.remove(j)
     robot.insert(0, ET.Comment(
         ' Exported from Inventor by Inv2URDF, then post-processed by '
         'scripts/patch_urdf.py (re-run it after every re-export). '))
@@ -147,7 +173,7 @@ def main():
     for leg in LEGS:
         tip = f'{leg}_tip'
         Wt = world(tip)
-        v = read_stl(os.path.join(MESHES, f'{tip}.STL'))
+        v = read_stl(os.path.join(meshes, f'{tip}.STL'))
         vw = (Wt[:3, :3] @ v.T).T + Wt[:3, 3]
         out = Wt[:2, 3] / np.linalg.norm(Wt[:2, 3])          # outward leg direction
         rad = vw[:, :2] @ out
@@ -171,10 +197,11 @@ def main():
             link = links[f'{leg}_{seg}']
             col = link.find('collision')
             mesh = col.find('geometry/mesh')
-            v = read_stl(os.path.join(MESHES, mesh.get('filename').split('/')[-1]))
-            lo, hi = v.min(0), v.max(0)
-            col.find('origin').set('xyz', fmt((lo + hi) / 2))
-            col.find('origin').set('rpy', '0 0 0')
+            v = read_stl(os.path.join(meshes, mesh.get('filename').split('/')[-1]))
+            yaw, lo, hi = min_box(v)
+            Rz = rpy_to_R(0, 0, yaw)
+            col.find('origin').set('xyz', fmt(Rz @ ((lo + hi) / 2)))
+            col.find('origin').set('rpy', fmt([0, 0, yaw]))
             geom = col.find('geometry')
             geom.remove(mesh)
             sub(geom, 'box', size=fmt(hi - lo))
@@ -197,7 +224,7 @@ def main():
     # 8. Inv2URDF names the package after the assembly; this one is cavex
     robot.set('name', 'cavex_urdf')
     for mesh in robot.iter('mesh'):
-        mesh.set('filename', re.sub(r'^package://[^/]+/meshes/', 'package://cavex/meshes/',
+        mesh.set('filename', re.sub(r'^package://[^/]+/meshes/', uri,
                                     mesh.get('filename')))
 
     ET.indent(tree, space='  ')

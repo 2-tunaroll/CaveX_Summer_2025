@@ -22,6 +22,8 @@
 
   Robot model:  cavex/robot/cavex_urdf.urdf
   SHC config:   cavex/config/cavex.yaml (DH parameters derived from that URDF)
+  Load-cell tibia on BL (add oneleg:=true to any of the above):
+                cavex/robot/cavex_oneleg.urdf + cavex/config/cavex_oneleg.yaml
 -->
 <launch>
   <arg name="hardware" default="true" doc="Start the Dynamixel driver (publishes /joint_states)" />
@@ -51,9 +53,13 @@
        base_link = follow the controller's ideal odometry (the old behaviour). -->
   <arg name="actual_parent" default="odom_ideal" />
 
-  <arg name="urdf_file" value="$(find cavex)/robot/cavex_urdf.urdf" />
+  <arg name="oneleg" default="false" doc="Use the model with the load-cell tibia on BL (cavex_oneleg.urdf + cavex_oneleg.yaml)" />
+  <arg if="$(arg oneleg)"     name="model" value="cavex_oneleg" />
+  <arg unless="$(arg oneleg)" name="model" value="cavex_urdf" />
+  <arg name="urdf_file" value="$(find cavex)/robot/$(arg model).urdf" />
   <arg name="prefix_script" value="$(find cavex)/scripts/prefix_urdf.py" />
-  <arg name="config_file" default="$(find cavex)/config/cavex.yaml" /> 
+  <arg if="$(arg oneleg)"     name="config_file" default="$(find cavex)/config/cavex_oneleg.yaml" />
+  <arg unless="$(arg oneleg)" name="config_file" default="$(find cavex)/config/cavex.yaml" />
   <!-- <arg name="config_file" default="$(find frankenX_syropod)/config/hexapod21.yaml" /> -->
 
   <!-- Hardware driver (same as launch_app/launch_scripts/cavex_gait.sh) -->

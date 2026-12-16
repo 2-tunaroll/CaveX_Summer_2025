@@ -2,7 +2,7 @@
 Description=cavex loadcell startup service
 PartOf=cavex.service
 After=cavex.service
-After=cavex_gait.service
+After=cavex_imu.service
 
 [Service]
 ExecStart=/home/cavex/Desktop/CaveX2023/launch_app/launch_scripts/cavex_loadcell.sh
